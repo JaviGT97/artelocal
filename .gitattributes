@@ -1,0 +1,2 @@
+*.blade.php linguist-language=Blade
+/public/build/** linguist-vendored

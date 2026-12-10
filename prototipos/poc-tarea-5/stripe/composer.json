@@ -1,0 +1,1 @@
+{"description":"Prueba de concepto de Stripe Checkout para ArteLocal, en modo de pruebas","name":"javier/artelocal-poc-stripe","require":{"stripe/stripe-php":"^16.0"}}

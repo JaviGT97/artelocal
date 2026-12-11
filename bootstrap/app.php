@@ -12,6 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->redirectGuestsTo(fn () => route('acceso'));
+        $middleware->redirectUsersTo('/cuenta');
     })
     ->withExceptions(function (Exceptions $exceptions) {
     })->create();

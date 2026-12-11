@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder
     {
         User::updateOrCreate(
             ['email' => 'prueba@artelocal.local'],
-            ['name' => 'Usuario de pruebas', 'password' => Hash::make('password')]
+            ['name' => 'Usuario de pruebas', 'password' => Hash::make('password'), 'rol' => 'administrador']
         );
 
         $this->call(CatalogoSeeder::class);

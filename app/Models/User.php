@@ -15,12 +15,28 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'rol',
     ];
 
     protected $hidden = [
         'password',
         'remember_token',
     ];
+
+    public function esAdministrador(): bool
+    {
+        return $this->rol === 'administrador';
+    }
+
+    public function esArtesano(): bool
+    {
+        return $this->rol === 'artesano';
+    }
+
+    public function esCliente(): bool
+    {
+        return $this->rol === 'cliente';
+    }
 
     protected function casts(): array
     {

@@ -27,6 +27,7 @@
                 <a href="/#planes" class="enlace-nav rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Planes</a>
             </nav>
             <div class="flex items-center gap-2 sm:gap-3">
+                <a href="{{ route('carrito.index') }}" class="rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Carrito@if (array_sum(session('carrito', [])) > 0)<span class="ml-1.5 inline-flex min-w-6 items-center justify-center rounded-full bg-terracota px-1.5 py-0.5 text-xs font-bold text-white">{{ array_sum(session('carrito', [])) }}</span>@endif</a>
                 @guest
                     <a href="{{ route('acceso') }}" class="rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Acceder</a>
                     <a href="{{ route('registro') }}" class="hidden rounded-full border-2 border-oliva bg-white px-4 py-2 text-sm font-semibold text-oliva transition hover:-translate-y-px hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva sm:inline-block sm:px-5">Registrarse</a>
@@ -45,6 +46,10 @@
 
     @if (session('mensaje'))
         <p class="border-b border-arena bg-oliva-suave px-5 py-3 text-center font-medium text-oliva-oscuro" role="status">{{ session('mensaje') }}</p>
+    @endif
+
+    @if (session('aviso'))
+        <p class="border-b border-arena bg-terracota-suave px-5 py-3 text-center font-medium text-terracota-oscuro" role="status">{{ session('aviso') }}</p>
     @endif
 
     <main>
@@ -98,7 +103,7 @@
                     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                         @foreach ($productos as $producto)
                             <article class="group flex flex-col overflow-hidden rounded-3xl border border-arena bg-white transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)]">
-                                <div class="patron-puntos-suave relative aspect-[4/3] overflow-hidden bg-gradient-to-b from-crema to-white">
+                                <a href="{{ route('producto.mostrar', $producto) }}" class="patron-puntos-suave relative block aspect-[4/3] overflow-hidden bg-gradient-to-b from-crema to-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota" aria-label="Ver la ficha de {{ $producto->nombre }}">
                                     @if ($producto->imagen)
                                         <img src="{{ asset($producto->imagen) }}" alt="{{ $producto->nombre }}" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105">
                                     @else
@@ -115,15 +120,21 @@
                                     @else
                                         <span class="absolute top-4 right-4 z-10 rounded-full bg-oliva-suave px-3 py-1 text-xs font-bold text-oliva-oscuro ring-1 ring-oliva/25">En stock</span>
                                     @endif
-                                </div>
+                                </a>
                                 <div class="flex flex-1 flex-col p-6">
                                     <p class="text-xs font-bold tracking-widest {{ ($tonos[$producto->categoria->slug] ?? 'terracota') === 'oliva' ? 'text-oliva' : 'text-terracota' }} uppercase">{{ $producto->categoria->nombre }}</p>
-                                    <h2 class="mt-2 font-titulares text-xl leading-snug font-semibold">{{ $producto->nombre }}</h2>
+                                    <h2 class="mt-2 font-titulares text-xl leading-snug font-semibold"><a href="{{ route('producto.mostrar', $producto) }}" class="rounded-md transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">{{ $producto->nombre }}</a></h2>
                                     <p class="mt-2 line-clamp-3 leading-relaxed text-tinta/70">{{ $producto->descripcion }}</p>
                                     <div class="mt-auto flex items-end justify-between gap-3 pt-6">
                                         <p class="font-titulares text-2xl font-bold">{{ $producto->precio_formateado }}</p>
                                         <p class="text-sm font-medium text-tinta/55">{{ $producto->existencias === 0 ? 'Sin existencias' : $producto->existencias.' en el taller' }}</p>
                                     </div>
+                                    @if ($producto->existencias > 0)
+                                        <form method="POST" action="{{ route('carrito.anadir', $producto) }}" class="mt-5">
+                                            @csrf
+                                            <button type="submit" class="w-full rounded-full bg-terracota px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-px hover:bg-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Añadir al carrito</button>
+                                        </form>
+                                    @endif
                                 </div>
                             </article>
                         @endforeach

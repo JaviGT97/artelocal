@@ -27,6 +27,7 @@
                 <a href="#planes" class="enlace-nav rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Planes</a>
             </nav>
             <div class="flex items-center gap-2 sm:gap-3">
+                <a href="{{ route('carrito.index') }}" class="rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Carrito@if (array_sum(session('carrito', [])) > 0)<span class="ml-1.5 inline-flex min-w-6 items-center justify-center rounded-full bg-terracota px-1.5 py-0.5 text-xs font-bold text-white">{{ array_sum(session('carrito', [])) }}</span>@endif</a>
                 @guest
                     <a href="{{ route('acceso') }}" class="rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Acceder</a>
                     <a href="{{ route('registro') }}" class="hidden rounded-full border-2 border-oliva bg-white px-4 py-2 text-sm font-semibold text-oliva transition hover:-translate-y-px hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva sm:inline-block sm:px-5">Registrarse</a>
@@ -45,6 +46,10 @@
 
     @if (session('mensaje'))
         <p class="border-b border-arena bg-oliva-suave px-5 py-3 text-center font-medium text-oliva-oscuro" role="status">{{ session('mensaje') }}</p>
+    @endif
+
+    @if (session('aviso'))
+        <p class="border-b border-arena bg-terracota-suave px-5 py-3 text-center font-medium text-terracota-oscuro" role="status">{{ session('aviso') }}</p>
     @endif
 
     <main id="inicio">

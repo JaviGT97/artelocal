@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Accede a tu cuenta de ArteLocal.">
+    <title>Acceder — ArteLocal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-white font-texto text-tinta antialiased">
+    <div id="app"></div>
+
+    <header class="sticky top-0 z-40 border-b border-arena/80 bg-white/90 shadow-[0_1px_12px_rgb(34_28_21/0.04)] backdrop-blur">
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+            <a href="/" class="flex items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota" aria-label="ArteLocal, ir al inicio">
+                <span class="flex h-10 w-10 items-center justify-center rounded-t-full rounded-b-xl bg-gradient-to-b from-terracota-claro to-terracota font-titulares text-xl font-bold text-white shadow-sm" aria-hidden="true">A</span>
+                <span class="font-titulares text-2xl font-bold tracking-tight">Arte<span class="text-terracota">Local</span></span>
+            </a>
+            <nav class="hidden items-center gap-8 text-sm font-medium md:flex" aria-label="Navegación principal">
+                <a href="/" class="enlace-nav rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Inicio</a>
+                <a href="/#categorias" class="enlace-nav rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Categorías</a>
+                <a href="{{ route('catalogo.index') }}" class="enlace-nav rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Catálogo</a>
+                <a href="/#artesanos" class="enlace-nav rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Para artesanos</a>
+                <a href="/#planes" class="enlace-nav rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Planes</a>
+            </nav>
+            <div class="flex items-center gap-2 sm:gap-3">
+                @guest
+                    <a href="{{ route('acceso') }}" class="rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Acceder</a>
+                    <a href="{{ route('registro') }}" class="rounded-full bg-terracota px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-px hover:bg-terracota-oscuro hover:shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-5">Registrarse</a>
+                @endguest
+                @auth
+                    <a href="{{ route('cuenta') }}" class="rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Mi cuenta</a>
+                    <form method="POST" action="{{ route('salir') }}">
+                        @csrf
+                        <button type="submit" class="rounded-full bg-terracota px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-px hover:bg-terracota-oscuro hover:shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-5">Salir</button>
+                    </form>
+                @endauth
+            </div>
+        </div>
+    </header>
+
+    <main class="relative overflow-hidden bg-gradient-to-b from-crema via-crema/70 to-white">
+        <div class="patron-puntos absolute inset-y-0 right-0 hidden w-2/5 opacity-60 lg:block" aria-hidden="true"></div>
+        <div class="relative mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
+            <div class="mx-auto max-w-md rounded-[2rem] border border-arena bg-white p-7 shadow-[0_24px_50px_-24px_rgb(140_59_26/0.4)] sm:p-9">
+                <p class="flex items-center gap-3 text-sm font-bold tracking-widest text-terracota uppercase">
+                    <span class="h-px w-10 bg-terracota" aria-hidden="true"></span>
+                    Tu cuenta
+                </p>
+                <h1 class="mt-4 font-titulares text-3xl font-bold tracking-tight sm:text-4xl">Hola de nuevo</h1>
+                <p class="mt-3 leading-relaxed text-tinta/70">Accede para seguir comprando a tus artesanos de proximidad.</p>
+
+                @if (session('mensaje'))
+                    <p class="mt-6 rounded-2xl bg-oliva-suave px-4 py-3 text-sm font-medium text-oliva-oscuro" role="status">{{ session('mensaje') }}</p>
+                @endif
+
+                <form method="POST" action="{{ route('acceso') }}" class="mt-8 space-y-5" novalidate>
+                    @csrf
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-tinta">Correo electrónico</label>
+                        <input id="email" name="email" type="email" autocomplete="email" required value="{{ old('email') }}" class="mt-2 w-full rounded-2xl border border-arena bg-white px-4 py-3 text-tinta shadow-sm transition placeholder:text-tinta/35 focus:border-terracota focus:outline-2 focus:outline-offset-2 focus:outline-terracota/40 @error('email') border-red-400 @enderror">
+                        @error('email')
+                            <p class="mt-2 text-sm font-medium text-red-700" role="alert">{{ $message }}</p>
+                        @enderror
+                    </div>
+                    <div>
+                        <label for="contrasena" class="block text-sm font-semibold text-tinta">Contraseña</label>
+                        <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required class="mt-2 w-full rounded-2xl border border-arena bg-white px-4 py-3 text-tinta shadow-sm transition placeholder:text-tinta/35 focus:border-terracota focus:outline-2 focus:outline-offset-2 focus:outline-terracota/40 @error('contrasena') border-red-400 @enderror">
+                        @error('contrasena')
+                            <p class="mt-2 text-sm font-medium text-red-700" role="alert">{{ $message }}</p>
+                        @enderror
+                    </div>
+                    <button type="submit" class="w-full rounded-full bg-terracota px-7 py-3.5 font-semibold text-white shadow-md shadow-terracota/25 transition hover:-translate-y-0.5 hover:bg-terracota-oscuro hover:shadow-lg hover:shadow-terracota/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Acceder</button>
+                </form>
+
+                <p class="mt-7 text-center text-sm text-tinta/70">¿Todavía no tienes cuenta? <a href="{{ route('registro') }}" class="font-semibold text-terracota transition hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Créala aquí</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-arena bg-white">
+        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-tinta/65 sm:flex-row sm:px-8">
+            <p><span class="font-titulares text-lg font-bold text-tinta">Arte<span class="text-terracota">Local</span></span> · Del taller a tu casa, desde Andalucía.</p>
+            <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2" aria-label="Enlaces legales">
+                <a href="#" class="transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Aviso legal</a>
+                <a href="#" class="transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Privacidad</a>
+                <a href="#" class="transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Términos</a>
+                <a href="#" class="transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Cookies</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

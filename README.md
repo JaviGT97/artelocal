@@ -1,17 +1,11 @@
 # ArteLocal
 
-
 **Tienda online para artesanos y comercio de proximidad.**
 
-
-ArteLocal es una plataforma donde cada artesano o pequeño comercio puede crear su propia tienda online sin saber programar, y vender sus productos directamente 
-a sus clientes sin depender de grandes marketplaces.
-
+ArteLocal es una plataforma donde cada artesano o pequeño comercio puede crear su propia tienda online sin saber programar, y vender sus productos directamente a sus clientes sin depender de grandes marketplaces.
 
 > Proyecto Intermodular del Ciclo Formativo de Grado Superior en Desarrollo de Aplicaciones Web (DAW), I.E.S. San Sebastián (Huelva).
-
 > Estado: **en desarrollo**.
-
 
 ---
 
@@ -67,7 +61,7 @@ El cliente compra en una tienda cercana y artesana, y el artesano mantiene el co
 
 | Capa | Tecnología | Por qué |
 | --- | --- | --- |
-| Backend y API REST | Laravel 11 (PHP 8) | Framework maduro, Eloquent, migraciones y ecosistema de pagos |
+| Backend y API REST | Laravel 13 (PHP 8.3+) | Framework maduro, Eloquent, migraciones y ecosistema de pagos |
 | Autenticación | Laravel Sanctum | Tokens para la API, sin sesiones en el servidor |
 | Base de datos | MySQL 8 | Relacional, conocido y suficiente para el modelo de la tienda |
 | Frontend | Vue 3 + Vite + Tailwind CSS | Componentes reactivos y desarrollo rápido |
@@ -92,8 +86,7 @@ Todo corre en un VPS con Docker: contenedor de aplicación (Nginx + PHP-FPM), co
 
 ## Modelo de datos
 
-Entidades principales: `users`, `addresses`, `categories`, `products`, `product_images`, `carts`, `cart_items`, `orders`, `order_items`, `payments`, `reviews` y
-`consents`.
+Entidades principales: `users`, `addresses`, `categories`, `products`, `product_images`, `carts`, `cart_items`, `orders`, `order_items`, `payments`, `reviews` y `consents`.
 
 Reglas clave:
 
@@ -107,21 +100,15 @@ Reglas clave:
 
 ```bash
 git clone https://github.com/JaviGT97/artelocal.git
-
 cd artelocal
-
 composer install
-
 cp .env.example .env
-
 php artisan key:generate
-
 php artisan migrate --seed
-
 php artisan serve
 ```
 
-Requisitos: PHP 8.2+, Composer, Node.js 20+ y MySQL 8 (o Docker con Laravel Sail).
+Requisitos: PHP 8.3+, Composer, Node.js 20.19+ o 22.12+ y MySQL 8 (o Docker con Laravel Sail).
 
 Para el frontend, en otra terminal:
 
@@ -132,7 +119,7 @@ npm run dev
 
 ## Estructura del proyecto
 
-El esqueleto es el estándar de Laravel 11. Cada pieza tiene un trabajo y solo uno:
+El esqueleto es el estándar de Laravel 13. Cada pieza tiene un trabajo y solo uno:
 
 | Ruta | Qué es | Por qué existe |
 | --- | --- | --- |
@@ -150,7 +137,7 @@ El esqueleto es el estándar de Laravel 11. Cada pieza tiene un trabajo y solo u
 | `public/` | La única carpeta visible desde internet | `index.php` es la puerta de entrada; aquí van las imágenes y los archivos públicos |
 | `resources/views/` | Las plantillas Blade | Las vistas que ve el navegador, con extensión `.blade.php` |
 | `resources/js/` | El JavaScript del frontend | `app.js` arranca Vue 3 y `bootstrap.js` prepara Axios |
-| `resources/css/` | Los estilos | `app.css` carga Tailwind |
+| `resources/css/` | Los estilos | `app.css` carga Tailwind v4 y lo configura |
 | `routes/web.php` | Las rutas web | Las direcciones que devuelven páginas (Blade + Vue) |
 | `routes/api.php` | Las rutas de la API | Las direcciones que devuelven JSON para Vue; protegidas con Sanctum |
 | `routes/console.php` | Los comandos propios | Comandos de consola definidos para el proyecto |
@@ -159,18 +146,17 @@ El esqueleto es el estándar de Laravel 11. Cada pieza tiene un trabajo y solo u
 | `composer.json` | Las dependencias PHP | Dice qué paquetes necesita el backend y cómo instalarlos |
 | `package.json` | Las dependencias JavaScript | Dice qué paquetes necesita el frontend (Vue, Tailwind, Vite) |
 | `vite.config.js` | La configuración de Vite | Compila el CSS y el JS, y une Laravel con Vue |
-| `tailwind.config.js` | La configuración de Tailwind | Dice a Tailwind dónde buscar clases en las plantillas |
 | `.env.example` | La plantilla de configuración | Se copia a `.env` y se rellena con los datos locales; nunca lleva claves reales |
 | `phpunit.xml` | La configuración de los tests | Dice a PHPUnit dónde están los tests y con qué base de datos de pruebas |
 
 Decisiones de este esqueleto:
 
-- **Laravel 11 con PHP 8.2+**: la versión estable que marca la propia documentación del proyecto.
+- **Laravel 13 con PHP 8.3+**: la única versión con soporte completo vigente (correcciones de seguridad hasta marzo de 2028). La migración desde Laravel 11 está justificada en `docs/migracion-laravel-13.md`.
 - **Idioma `es` y zona horaria `Europe/Madrid`** en `config/app.php`: los mensajes y las fechas salen en español y en hora peninsular.
 - **MySQL como base de datos por defecto** (`config/database.php` y `.env.example`): es la base de datos elegida para la tienda.
 - **Sanctum para la API** (`config/auth.php` y `routes/api.php`): la SPA de Vue se autentica con tokens, sin sesiones en el servidor.
 - **Stripe solo con variables de entorno** (`config/services.php`): las claves nunca van en el código ni en Git; se ponen en `.env`.
-- **Vue 3 + Tailwind con Vite**: el frontend vive en `resources/js` y `resources/css`, y se compila con `npm run dev` o `npm run build`.
+- **Vue 3 + Tailwind v4 con Vite 8**: el frontend vive en `resources/js` y `resources/css`, y se compila con `npm run dev` o `npm run build`.
 - **Sin `vendor/` ni `node_modules/` en Git**: son dependencias que se instalan con `composer install` y `npm install`; el `.gitignore` ya las excluye.
 
 ## Hoja de ruta

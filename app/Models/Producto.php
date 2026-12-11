@@ -17,6 +17,7 @@ class Producto extends Model
         'precio_centimos',
         'existencias',
         'activo',
+        'imagen',
     ];
 
     protected function casts(): array

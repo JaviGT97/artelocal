@@ -6,8 +6,10 @@
 @theme {
     --color-terracota: #a84a24;
     --color-terracota-oscuro: #8c3b1a;
+    --color-terracota-claro: #c96a3f;
     --color-terracota-suave: #f6e3d7;
     --color-oliva: #5b6236;
+    --color-oliva-oscuro: #484e2a;
     --color-oliva-suave: #e9ead9;
     --color-crema: #faf3e7;
     --color-arena: #f1e4cf;
@@ -26,7 +28,46 @@ html {
     }
 }
 
+::selection {
+    background-color: #f6e3d7;
+    color: #8c3b1a;
+}
+
 .patron-puntos {
     background-image: radial-gradient(circle, rgb(168 74 36 / 0.16) 1.5px, transparent 1.6px);
     background-size: 22px 22px;
+}
+
+.patron-puntos-suave {
+    background-image: radial-gradient(circle, rgb(168 74 36 / 0.1) 1.5px, transparent 1.6px);
+    background-size: 20px 20px;
+}
+
+.enlace-nav {
+    position: relative;
+}
+
+.enlace-nav::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -2px;
+    left: 0;
+    height: 2px;
+    border-radius: 9999px;
+    background-color: #a84a24;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.enlace-nav:hover::after,
+.enlace-nav:focus-visible::after {
+    transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .enlace-nav::after {
+        transition: none;
+    }
 }

@@ -39,66 +39,61 @@
                         Compra a los artesanos de tu tierra, <span class="text-terracota">sin intermediarios abusivos</span>
                     </h1>
                     <p class="mt-7 max-w-xl text-lg leading-relaxed text-tinta/75">
-                        Cerámica, textil, madera y productos de pequeños talleres andaluces en una sola tienda. Tú compras piezas con historia y quien las hace cobra lo justo por su trabajo.
+                        Piezas con historia de pequeños talleres andaluces en una sola tienda. Compras directamente a quien las hace, y esa persona cobra lo justo por su trabajo.
                     </p>
                     <div class="mt-10 flex flex-wrap gap-4">
                         <a href="#categorias" class="rounded-full bg-terracota px-7 py-3.5 font-semibold text-white shadow-md shadow-terracota/25 transition hover:-translate-y-0.5 hover:bg-terracota-oscuro hover:shadow-lg hover:shadow-terracota/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Ver categorías</a>
                         <a href="#artesanos" class="rounded-full border-2 border-oliva bg-white px-7 py-3.5 font-semibold text-oliva transition hover:-translate-y-0.5 hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva">Vender en ArteLocal</a>
                     </div>
-                    <p class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-tinta/60">
-                        <span class="inline-flex items-center gap-1.5">
-                            <svg class="h-4 w-4 text-oliva" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
-                            Pago seguro con Stripe
-                        </span>
-                        <span aria-hidden="true" class="text-arena">•</span>
-                        <span>Empieza a vender gratis</span>
-                        <span aria-hidden="true" class="text-arena">•</span>
-                        <span>Sin programar</span>
-                    </p>
                 </div>
-                <div class="relative mx-auto w-full max-w-md lg:max-w-none" aria-hidden="true">
-                    <div class="absolute -top-8 -right-4 h-32 w-32 rounded-full bg-oliva-suave"></div>
-                    <div class="absolute -bottom-10 -left-6 h-24 w-24 rounded-full border-[10px] border-terracota-suave"></div>
+                <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+                    <div class="absolute -top-8 -right-4 h-32 w-32 rounded-full bg-oliva-suave" aria-hidden="true"></div>
+                    <div class="absolute -bottom-10 -left-6 h-24 w-24 rounded-full border-[10px] border-terracota-suave" aria-hidden="true"></div>
                     <div class="relative rounded-t-[11rem] rounded-b-[2rem] border border-arena bg-white p-3 shadow-[0_24px_50px_-20px_rgb(140_59_26/0.35)]">
-                        <div class="patron-puntos-suave relative overflow-hidden rounded-t-[10rem] rounded-b-[1.6rem] bg-gradient-to-b from-terracota-suave/80 via-crema to-white px-7 pt-14 pb-8 text-center sm:px-9">
-                            <p class="font-titulares text-3xl leading-snug font-semibold text-tinta sm:text-4xl">Del taller<br>a tu casa</p>
-                            <p class="mx-auto mt-4 max-w-sm leading-relaxed text-tinta/70">Cada pieza sale de manos conocidas: pequeños talleres y comercios de proximidad que venden sin depender de los grandes marketplaces.</p>
-                            <div class="mx-auto mt-8 grid max-w-sm grid-cols-3 gap-3">
-                                <span class="flex flex-col items-center gap-2 rounded-2xl bg-white/85 px-2 py-4 text-xs font-semibold text-tinta/80 shadow-sm ring-1 ring-arena/70">
-                                    <svg class="h-6 w-6 text-terracota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3c0 3-3 4-3 8a5 5 0 0 0 10 0c0-4-3-5-3-8"/><path d="M7 21h10"/></svg>
-                                    Cerámica
-                                </span>
-                                <span class="flex flex-col items-center gap-2 rounded-2xl bg-white/85 px-2 py-4 text-xs font-semibold text-tinta/80 shadow-sm ring-1 ring-arena/70">
-                                    <svg class="h-6 w-6 text-oliva" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c3-2 5 2 8 0s5 2 8 0M4 12c3-2 5 2 8 0s5 2 8 0M4 18c3-2 5 2 8 0s5 2 8 0"/></svg>
-                                    Textil
-                                </span>
-                                <span class="flex flex-col items-center gap-2 rounded-2xl bg-white/85 px-2 py-4 text-xs font-semibold text-tinta/80 shadow-sm ring-1 ring-arena/70">
-                                    <svg class="h-6 w-6 text-terracota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg>
-                                    Madera
-                                </span>
-                                <span class="flex flex-col items-center gap-2 rounded-2xl bg-white/85 px-2 py-4 text-xs font-semibold text-tinta/80 shadow-sm ring-1 ring-arena/70">
-                                    <svg class="h-6 w-6 text-oliva" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15Z"/><path d="M5 19c3-6 7-10 12-12"/></svg>
-                                    Cosmética
-                                </span>
-                                <span class="flex flex-col items-center gap-2 rounded-2xl bg-white/85 px-2 py-4 text-xs font-semibold text-tinta/80 shadow-sm ring-1 ring-arena/70">
-                                    <svg class="h-6 w-6 text-terracota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8M9 3v4l-2 3v11h10V10l-2-3V3"/><path d="M7 14h10"/></svg>
-                                    Alimentación
-                                </span>
-                                <span class="flex flex-col items-center gap-2 rounded-2xl bg-white/85 px-2 py-4 text-xs font-semibold text-tinta/80 shadow-sm ring-1 ring-arena/70">
-                                    <svg class="h-6 w-6 text-oliva" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 5 6-5 12L7 9l5-6Z"/><path d="M7 9h10M12 3 9.5 9 12 21l2.5-12L12 3"/></svg>
-                                    Joyería
-                                </span>
+                        <div class="patron-puntos-suave relative overflow-hidden rounded-t-[10rem] rounded-b-[1.6rem] bg-gradient-to-b from-terracota-suave/80 via-crema to-white px-6 pt-12 pb-7 sm:px-8">
+                            <p class="text-center font-titulares text-2xl font-semibold text-tinta sm:text-3xl">Tu escaparate en ArteLocal</p>
+                            <div class="mx-auto mt-7 max-w-sm rounded-3xl border border-arena bg-white p-5 text-left shadow-[0_18px_36px_-20px_rgb(34_28_21/0.45)]" aria-hidden="true">
+                                <div class="flex items-center gap-3">
+                                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-t-full rounded-b-xl bg-oliva font-titulares text-lg font-bold text-white">T</span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block truncate font-titulares text-lg leading-tight font-semibold text-tinta">Taller de ejemplo</span>
+                                        <span class="block text-xs font-medium text-tinta/60">Tienda artesana · Andalucía</span>
+                                    </span>
+                                    <span class="rounded-full bg-crema px-2.5 py-1 text-[11px] font-bold tracking-wide text-terracota-oscuro uppercase ring-1 ring-arena">Ejemplo</span>
+                                </div>
+                                <div class="patron-rayas relative mt-5 flex h-28 items-end justify-center gap-4 overflow-hidden rounded-2xl bg-gradient-to-r from-terracota-suave via-crema to-oliva-suave px-6">
+                                    <span class="h-16 w-12 rounded-t-full bg-terracota/80"></span>
+                                    <span class="h-20 w-14 rounded-t-full bg-oliva/80"></span>
+                                    <span class="h-14 w-11 rounded-t-full bg-terracota-claro/80"></span>
+                                </div>
+                                <div class="mt-5 grid grid-cols-3 gap-3">
+                                    <span class="block">
+                                        <span class="flex aspect-square items-center justify-center rounded-2xl bg-crema ring-1 ring-arena/70"><span class="h-9 w-7 rounded-t-full bg-terracota/70"></span></span>
+                                        <span class="mt-2.5 block h-2 w-4/5 rounded-full bg-arena"></span>
+                                        <span class="mt-1.5 block h-2 w-2/5 rounded-full bg-terracota-suave"></span>
+                                    </span>
+                                    <span class="block">
+                                        <span class="flex aspect-square items-center justify-center rounded-2xl bg-oliva-suave/70 ring-1 ring-arena/70"><span class="h-9 w-9 rounded-full border-[7px] border-oliva/70"></span></span>
+                                        <span class="mt-2.5 block h-2 w-4/5 rounded-full bg-arena"></span>
+                                        <span class="mt-1.5 block h-2 w-2/5 rounded-full bg-terracota-suave"></span>
+                                    </span>
+                                    <span class="block">
+                                        <span class="flex aspect-square items-center justify-center rounded-2xl bg-crema ring-1 ring-arena/70"><span class="h-9 w-7 rounded-b-full bg-oliva/70"></span></span>
+                                        <span class="mt-2.5 block h-2 w-4/5 rounded-full bg-arena"></span>
+                                        <span class="mt-1.5 block h-2 w-2/5 rounded-full bg-terracota-suave"></span>
+                                    </span>
+                                </div>
+                                <div class="mt-6 flex items-center justify-between gap-3 border-t border-arena/80 pt-4">
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-tinta/60">
+                                        <svg class="h-4 w-4 text-oliva" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+                                        Envío desde el taller
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-terracota px-4 py-2 text-sm font-semibold text-white">Visitar tienda
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                    </span>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="relative mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <div class="rounded-2xl border border-arena/80 bg-white px-5 py-4 shadow-[0_12px_30px_-16px_rgb(34_28_21/0.35)]">
-                            <p class="font-titulares text-lg font-bold text-oliva">Trato directo</p>
-                            <p class="mt-0.5 text-sm text-tinta/70">Sin capas de intermediarios</p>
-                        </div>
-                        <div class="rounded-2xl border border-arena/80 bg-white px-5 py-4 shadow-[0_12px_30px_-16px_rgb(34_28_21/0.35)]">
-                            <p class="font-titulares text-lg font-bold text-terracota">Pago seguro</p>
-                            <p class="mt-0.5 text-sm text-tinta/70">Con Stripe, sin tocar tu tarjeta</p>
+                            <p class="mx-auto mt-6 max-w-sm text-center text-sm leading-relaxed text-tinta/65">Maqueta ilustrativa: cada artesano tendrá su propio escaparate con su historia y sus piezas.</p>
                         </div>
                     </div>
                 </div>
@@ -137,7 +132,7 @@
             </div>
         </section>
 
-        <section id="categorias" class="scroll-mt-24 bg-white">
+        <section id="categorias" class="scroll-mt-24 bg-gradient-to-b from-white to-crema/70">
             <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
                 <div class="max-w-2xl">
                     <p class="flex items-center gap-3 text-sm font-bold tracking-widest text-terracota uppercase">
@@ -145,50 +140,92 @@
                         Categorías
                     </p>
                     <h2 class="mt-4 font-titulares text-3xl font-bold tracking-tight text-balance sm:text-4xl">Oficios de siempre, tienda de hoy</h2>
-                    <p class="mt-4 text-lg leading-relaxed text-tinta/70">Un escaparate pensado para talleres pequeños y comercio local, con espacio para cada oficio.</p>
+                    <p class="mt-4 text-lg leading-relaxed text-tinta/70">Seis oficios para empezar, cada uno con su espacio para mostrar qué hace, cómo lo hace y qué puedes comprarle. Elige un oficio y entra a conocer a sus artesanos.</p>
                 </div>
                 <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    <article class="group rounded-3xl border border-arena bg-gradient-to-b from-crema to-white p-7 transition duration-300 hover:-translate-y-1.5 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)]">
+                    <article class="group flex flex-col rounded-3xl border border-arena bg-gradient-to-b from-crema to-white p-7 transition duration-300 hover:-translate-y-1.5 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)]">
                         <span class="flex h-14 w-14 items-center justify-center rounded-t-full rounded-b-2xl bg-terracota text-white shadow-sm transition duration-300 group-hover:bg-terracota-oscuro" aria-hidden="true">
                             <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3c0 3-3 4-3 8a5 5 0 0 0 10 0c0-4-3-5-3-8"/><path d="M7 21h10"/></svg>
                         </span>
-                        <h3 class="mt-6 font-titulares text-2xl font-semibold">Cerámica</h3>
-                        <p class="mt-2 leading-relaxed text-tinta/70">Barro, torno y horno: vajillas, jarrones y piezas de autor con raíz andaluza.</p>
+                        <h3 id="titulo-ceramica" class="mt-6 font-titulares text-2xl font-semibold">Cerámica</h3>
+                        <p class="mt-2 leading-relaxed text-tinta/70">Barro, torno y horno con raíz andaluza: cada pieza sale distinta porque la hacen unas manos, no un molde industrial.</p>
+                        <ul class="mt-5 flex flex-wrap gap-2" aria-label="Ejemplos de productos">
+                            <li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Vajillas</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Jarrones</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Macetas</li>
+                        </ul>
+                        <a href="#" aria-describedby="titulo-ceramica" class="mt-auto inline-flex items-center gap-2 self-start pt-7 font-semibold text-terracota transition hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">
+                            Ver productos
+                            <svg class="h-4 w-4 transition duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
                     </article>
-                    <article class="group rounded-3xl border border-arena bg-white p-7 transition duration-300 hover:-translate-y-1.5 hover:border-oliva/40 hover:shadow-[0_20px_40px_-20px_rgb(91_98_54/0.45)]">
+                    <article class="group flex flex-col rounded-3xl border border-arena bg-white p-7 transition duration-300 hover:-translate-y-1.5 hover:border-oliva/40 hover:shadow-[0_20px_40px_-20px_rgb(91_98_54/0.45)]">
                         <span class="flex h-14 w-14 items-center justify-center rounded-t-full rounded-b-2xl bg-oliva text-white shadow-sm transition duration-300 group-hover:bg-oliva-oscuro" aria-hidden="true">
                             <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c3-2 5 2 8 0s5 2 8 0M4 12c3-2 5 2 8 0s5 2 8 0M4 18c3-2 5 2 8 0s5 2 8 0"/></svg>
                         </span>
-                        <h3 class="mt-6 font-titulares text-2xl font-semibold">Textil</h3>
-                        <p class="mt-2 leading-relaxed text-tinta/70">Tejidos, bordados y prendas hechas despacio, lejos de la moda de usar y tirar.</p>
+                        <h3 id="titulo-textil" class="mt-6 font-titulares text-2xl font-semibold">Textil</h3>
+                        <p class="mt-2 leading-relaxed text-tinta/70">Tejidos y prendas hechos despacio, lejos de la moda de usar y tirar, pensados para durar años en casa.</p>
+                        <ul class="mt-5 flex flex-wrap gap-2" aria-label="Ejemplos de productos">
+                            <li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Mantas</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Bordados</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Bolsos</li>
+                        </ul>
+                        <a href="#" aria-describedby="titulo-textil" class="mt-auto inline-flex items-center gap-2 self-start pt-7 font-semibold text-oliva transition hover:text-oliva-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva">
+                            Ver productos
+                            <svg class="h-4 w-4 transition duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
                     </article>
-                    <article class="group rounded-3xl border border-arena bg-gradient-to-b from-crema to-white p-7 transition duration-300 hover:-translate-y-1.5 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)]">
+                    <article class="group flex flex-col rounded-3xl border border-arena bg-gradient-to-b from-crema to-white p-7 transition duration-300 hover:-translate-y-1.5 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)]">
                         <span class="flex h-14 w-14 items-center justify-center rounded-t-full rounded-b-2xl bg-terracota text-white shadow-sm transition duration-300 group-hover:bg-terracota-oscuro" aria-hidden="true">
                             <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg>
                         </span>
-                        <h3 class="mt-6 font-titulares text-2xl font-semibold">Madera</h3>
-                        <p class="mt-2 leading-relaxed text-tinta/70">Muebles, utensilios y objetos de olivo y otras maderas trabajadas a mano.</p>
+                        <h3 id="titulo-madera" class="mt-6 font-titulares text-2xl font-semibold">Madera</h3>
+                        <p class="mt-2 leading-relaxed text-tinta/70">Olivo y otras maderas cercanas trabajadas a mano, con vetas que hacen única cada pieza que sale del banco.</p>
+                        <ul class="mt-5 flex flex-wrap gap-2" aria-label="Ejemplos de productos">
+                            <li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Tablas</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Muebles pequeños</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Juguetes</li>
+                        </ul>
+                        <a href="#" aria-describedby="titulo-madera" class="mt-auto inline-flex items-center gap-2 self-start pt-7 font-semibold text-terracota transition hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">
+                            Ver productos
+                            <svg class="h-4 w-4 transition duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
                     </article>
-                    <article class="group rounded-3xl border border-arena bg-white p-7 transition duration-300 hover:-translate-y-1.5 hover:border-oliva/40 hover:shadow-[0_20px_40px_-20px_rgb(91_98_54/0.45)]">
+                    <article class="group flex flex-col rounded-3xl border border-arena bg-white p-7 transition duration-300 hover:-translate-y-1.5 hover:border-oliva/40 hover:shadow-[0_20px_40px_-20px_rgb(91_98_54/0.45)]">
                         <span class="flex h-14 w-14 items-center justify-center rounded-t-full rounded-b-2xl bg-oliva text-white shadow-sm transition duration-300 group-hover:bg-oliva-oscuro" aria-hidden="true">
                             <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15Z"/><path d="M5 19c3-6 7-10 12-12"/></svg>
                         </span>
-                        <h3 class="mt-6 font-titulares text-2xl font-semibold">Cosmética natural</h3>
-                        <p class="mt-2 leading-relaxed text-tinta/70">Jabones, aceites y cuidados elaborados en pequeños lotes con ingredientes cercanos.</p>
+                        <h3 id="titulo-cosmetica" class="mt-6 font-titulares text-2xl font-semibold">Cosmética natural</h3>
+                        <p class="mt-2 leading-relaxed text-tinta/70">Elaborada en pequeños lotes con ingredientes cercanos y fórmulas sencillas, sin prisa y sin artificios.</p>
+                        <ul class="mt-5 flex flex-wrap gap-2" aria-label="Ejemplos de productos">
+                            <li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Jabones</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Aceites</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Bálsamos</li>
+                        </ul>
+                        <a href="#" aria-describedby="titulo-cosmetica" class="mt-auto inline-flex items-center gap-2 self-start pt-7 font-semibold text-oliva transition hover:text-oliva-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva">
+                            Ver productos
+                            <svg class="h-4 w-4 transition duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
                     </article>
-                    <article class="group rounded-3xl border border-arena bg-gradient-to-b from-crema to-white p-7 transition duration-300 hover:-translate-y-1.5 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)]">
+                    <article class="group flex flex-col rounded-3xl border border-arena bg-gradient-to-b from-crema to-white p-7 transition duration-300 hover:-translate-y-1.5 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)]">
                         <span class="flex h-14 w-14 items-center justify-center rounded-t-full rounded-b-2xl bg-terracota text-white shadow-sm transition duration-300 group-hover:bg-terracota-oscuro" aria-hidden="true">
                             <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8M9 3v4l-2 3v11h10V10l-2-3V3"/><path d="M7 14h10"/></svg>
                         </span>
-                        <h3 class="mt-6 font-titulares text-2xl font-semibold">Alimentación artesana</h3>
-                        <p class="mt-2 leading-relaxed text-tinta/70">Aceite, conservas, dulces y productos de la despensa hechos como antes.</p>
+                        <h3 id="titulo-alimentacion" class="mt-6 font-titulares text-2xl font-semibold">Alimentación artesana</h3>
+                        <p class="mt-2 leading-relaxed text-tinta/70">Productos de despensa hechos como antes, en obradores y almazaras de la tierra, con nombre y apellidos.</p>
+                        <ul class="mt-5 flex flex-wrap gap-2" aria-label="Ejemplos de productos">
+                            <li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Aceite de oliva</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Conservas</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Dulces</li>
+                        </ul>
+                        <a href="#" aria-describedby="titulo-alimentacion" class="mt-auto inline-flex items-center gap-2 self-start pt-7 font-semibold text-terracota transition hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">
+                            Ver productos
+                            <svg class="h-4 w-4 transition duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
                     </article>
-                    <article class="group rounded-3xl border border-arena bg-white p-7 transition duration-300 hover:-translate-y-1.5 hover:border-oliva/40 hover:shadow-[0_20px_40px_-20px_rgb(91_98_54/0.45)]">
+                    <article class="group flex flex-col rounded-3xl border border-arena bg-white p-7 transition duration-300 hover:-translate-y-1.5 hover:border-oliva/40 hover:shadow-[0_20px_40px_-20px_rgb(91_98_54/0.45)]">
                         <span class="flex h-14 w-14 items-center justify-center rounded-t-full rounded-b-2xl bg-oliva text-white shadow-sm transition duration-300 group-hover:bg-oliva-oscuro" aria-hidden="true">
                             <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 5 6-5 12L7 9l5-6Z"/><path d="M7 9h10M12 3 9.5 9 12 21l2.5-12L12 3"/></svg>
                         </span>
-                        <h3 class="mt-6 font-titulares text-2xl font-semibold">Joyería</h3>
-                        <p class="mt-2 leading-relaxed text-tinta/70">Piezas de autor en plata y otros materiales, diseñadas y acabadas en el taller.</p>
+                        <h3 id="titulo-joyeria" class="mt-6 font-titulares text-2xl font-semibold">Joyería</h3>
+                        <p class="mt-2 leading-relaxed text-tinta/70">Piezas de autor diseñadas y acabadas en el taller, en plata y otros materiales nobles, una a una.</p>
+                        <ul class="mt-5 flex flex-wrap gap-2" aria-label="Ejemplos de productos">
+                            <li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Pendientes</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Colgantes</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Anillos</li>
+                        </ul>
+                        <a href="#" aria-describedby="titulo-joyeria" class="mt-auto inline-flex items-center gap-2 self-start pt-7 font-semibold text-oliva transition hover:text-oliva-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva">
+                            Ver productos
+                            <svg class="h-4 w-4 transition duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
                     </article>
                 </div>
             </div>
@@ -287,7 +324,7 @@
                     <span class="font-titulares text-2xl font-bold">Arte<span class="text-terracota-suave">Local</span></span>
                 </a>
                 <p class="mt-4 max-w-xs leading-relaxed text-white/70">Tienda en línea para artesanos y comercio de proximidad, nacida en Andalucía.</p>
-                <p class="mt-5 text-sm font-medium text-white/50">Hecho a mano, cerca de casa.</p>
+                <p class="mt-5 text-sm font-medium text-white/50">Del taller a tu casa.</p>
             </div>
             <nav aria-label="Secciones de ArteLocal">
                 <p class="font-titulares text-lg font-semibold">Explora</p>

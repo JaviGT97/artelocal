@@ -81,16 +81,22 @@
                     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                         @foreach ($productos as $producto)
                             <article class="group flex flex-col overflow-hidden rounded-3xl border border-arena bg-white transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)]">
-                                <div class="patron-puntos-suave relative flex h-44 items-center justify-center bg-gradient-to-b from-crema to-white">
-                                    <span class="flex h-24 w-24 items-center justify-center rounded-t-full rounded-b-3xl {{ ($tonos[$producto->categoria->slug] ?? 'terracota') === 'oliva' ? 'bg-oliva' : 'bg-terracota' }} text-white shadow-md transition duration-300 group-hover:scale-105" aria-hidden="true">
-                                        <svg class="h-11 w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{!! $iconos[$producto->categoria->slug] ?? '' !!}</svg>
-                                    </span>
-                                    @if ($producto->existencias === 0)
-                                        <span class="absolute top-4 right-4 rounded-full bg-tinta/85 px-3 py-1 text-xs font-bold text-white">Agotado</span>
-                                    @elseif ($producto->existencias <= 3)
-                                        <span class="absolute top-4 right-4 rounded-full bg-terracota px-3 py-1 text-xs font-bold text-white shadow-sm">Últimas unidades</span>
+                                <div class="patron-puntos-suave relative aspect-[4/3] overflow-hidden bg-gradient-to-b from-crema to-white">
+                                    @if ($producto->imagen)
+                                        <img src="{{ asset($producto->imagen) }}" alt="{{ $producto->nombre }}" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105">
                                     @else
-                                        <span class="absolute top-4 right-4 rounded-full bg-oliva-suave px-3 py-1 text-xs font-bold text-oliva-oscuro ring-1 ring-oliva/25">En stock</span>
+                                        <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                                            <span class="flex h-24 w-24 items-center justify-center rounded-t-full rounded-b-3xl {{ ($tonos[$producto->categoria->slug] ?? 'terracota') === 'oliva' ? 'bg-oliva' : 'bg-terracota' }} text-white shadow-md transition duration-300 group-hover:scale-105">
+                                                <svg class="h-11 w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{!! $iconos[$producto->categoria->slug] ?? '' !!}</svg>
+                                            </span>
+                                        </span>
+                                    @endif
+                                    @if ($producto->existencias === 0)
+                                        <span class="absolute top-4 right-4 z-10 rounded-full bg-tinta/85 px-3 py-1 text-xs font-bold text-white">Agotado</span>
+                                    @elseif ($producto->existencias <= 3)
+                                        <span class="absolute top-4 right-4 z-10 rounded-full bg-terracota px-3 py-1 text-xs font-bold text-white shadow-sm">Últimas unidades</span>
+                                    @else
+                                        <span class="absolute top-4 right-4 z-10 rounded-full bg-oliva-suave px-3 py-1 text-xs font-bold text-oliva-oscuro ring-1 ring-oliva/25">En stock</span>
                                     @endif
                                 </div>
                                 <div class="flex flex-1 flex-col p-6">

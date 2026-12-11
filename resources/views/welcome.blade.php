@@ -22,6 +22,7 @@
             <nav class="hidden items-center gap-8 text-sm font-medium md:flex" aria-label="Navegación principal">
                 <a href="#inicio" class="enlace-nav rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Inicio</a>
                 <a href="#categorias" class="enlace-nav rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Categorías</a>
+                <a href="{{ route('catalogo.index') }}" class="enlace-nav rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Catálogo</a>
                 <a href="#artesanos" class="enlace-nav rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Para artesanos</a>
                 <a href="#planes" class="enlace-nav rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Planes</a>
             </nav>
@@ -152,7 +153,7 @@
                         <ul class="mt-5 flex flex-wrap gap-2" aria-label="Ejemplos de productos">
                             <li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Vajillas</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Jarrones</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Macetas</li>
                         </ul>
-                        <a href="#" aria-describedby="titulo-ceramica" class="mt-auto inline-flex items-center gap-2 self-start pt-7 font-semibold text-terracota transition hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">
+                        <a href="{{ route('catalogo.index', ['categoria' => 'ceramica']) }}" aria-describedby="titulo-ceramica" class="mt-auto inline-flex items-center gap-2 self-start pt-7 font-semibold text-terracota transition hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">
                             Ver productos
                             <svg class="h-4 w-4 transition duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                         </a>
@@ -166,7 +167,7 @@
                         <ul class="mt-5 flex flex-wrap gap-2" aria-label="Ejemplos de productos">
                             <li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Mantas</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Bordados</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Bolsos</li>
                         </ul>
-                        <a href="#" aria-describedby="titulo-textil" class="mt-auto inline-flex items-center gap-2 self-start pt-7 font-semibold text-oliva transition hover:text-oliva-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva">
+                        <a href="{{ route('catalogo.index', ['categoria' => 'textil']) }}" aria-describedby="titulo-textil" class="mt-auto inline-flex items-center gap-2 self-start pt-7 font-semibold text-oliva transition hover:text-oliva-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva">
                             Ver productos
                             <svg class="h-4 w-4 transition duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                         </a>
@@ -180,7 +181,7 @@
                         <ul class="mt-5 flex flex-wrap gap-2" aria-label="Ejemplos de productos">
                             <li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Tablas</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Muebles pequeños</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Juguetes</li>
                         </ul>
-                        <a href="#" aria-describedby="titulo-madera" class="mt-auto inline-flex items-center gap-2 self-start pt-7 font-semibold text-terracota transition hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">
+                        <a href="{{ route('catalogo.index', ['categoria' => 'madera']) }}" aria-describedby="titulo-madera" class="mt-auto inline-flex items-center gap-2 self-start pt-7 font-semibold text-terracota transition hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">
                             Ver productos
                             <svg class="h-4 w-4 transition duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                         </a>
@@ -194,7 +195,7 @@
                         <ul class="mt-5 flex flex-wrap gap-2" aria-label="Ejemplos de productos">
                             <li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Jabones</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Aceites</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Bálsamos</li>
                         </ul>
-                        <a href="#" aria-describedby="titulo-cosmetica" class="mt-auto inline-flex items-center gap-2 self-start pt-7 font-semibold text-oliva transition hover:text-oliva-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva">
+                        <a href="{{ route('catalogo.index', ['categoria' => 'cosmetica-natural']) }}" aria-describedby="titulo-cosmetica" class="mt-auto inline-flex items-center gap-2 self-start pt-7 font-semibold text-oliva transition hover:text-oliva-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva">
                             Ver productos
                             <svg class="h-4 w-4 transition duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                         </a>
@@ -208,7 +209,7 @@
                         <ul class="mt-5 flex flex-wrap gap-2" aria-label="Ejemplos de productos">
                             <li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Aceite de oliva</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Conservas</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Dulces</li>
                         </ul>
-                        <a href="#" aria-describedby="titulo-alimentacion" class="mt-auto inline-flex items-center gap-2 self-start pt-7 font-semibold text-terracota transition hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">
+                        <a href="{{ route('catalogo.index', ['categoria' => 'alimentacion-artesana']) }}" aria-describedby="titulo-alimentacion" class="mt-auto inline-flex items-center gap-2 self-start pt-7 font-semibold text-terracota transition hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">
                             Ver productos
                             <svg class="h-4 w-4 transition duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                         </a>
@@ -222,7 +223,7 @@
                         <ul class="mt-5 flex flex-wrap gap-2" aria-label="Ejemplos de productos">
                             <li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Pendientes</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Colgantes</li><li class="rounded-full bg-crema px-3 py-1 text-xs font-semibold text-tinta/70 ring-1 ring-arena">Anillos</li>
                         </ul>
-                        <a href="#" aria-describedby="titulo-joyeria" class="mt-auto inline-flex items-center gap-2 self-start pt-7 font-semibold text-oliva transition hover:text-oliva-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva">
+                        <a href="{{ route('catalogo.index', ['categoria' => 'joyeria']) }}" aria-describedby="titulo-joyeria" class="mt-auto inline-flex items-center gap-2 self-start pt-7 font-semibold text-oliva transition hover:text-oliva-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva">
                             Ver productos
                             <svg class="h-4 w-4 transition duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                         </a>
@@ -331,6 +332,7 @@
                 <ul class="mt-5 space-y-3 text-white/75">
                     <li><a href="#inicio" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Inicio</a></li>
                     <li><a href="#categorias" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Categorías</a></li>
+                    <li><a href="{{ route('catalogo.index') }}" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Catálogo</a></li>
                     <li><a href="#artesanos" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Para artesanos</a></li>
                     <li><a href="#planes" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Planes</a></li>
                 </ul>

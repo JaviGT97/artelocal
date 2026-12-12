@@ -41,6 +41,9 @@
                     @if (auth()->user()?->esAdministrador())
                         <a href="{{ route('administracion.resumen') }}" class="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:bg-crema hover:text-terracota sm:inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Administración</a>
                     @endif
+                    @if (auth()->user()?->esArtesano() || auth()->user()?->tienda)
+                        <a href="{{ route('mi-tienda.resumen') }}" class="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:bg-crema hover:text-terracota sm:inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Mi tienda</a>
+                    @endif
                     <form method="POST" action="{{ route('salir') }}">
                         @csrf
                         <button type="submit" class="hidden min-h-11 items-center whitespace-nowrap boton-secundario rounded-full border-2 border-oliva bg-white px-4 py-2 text-sm sm:inline-flex font-semibold text-oliva transition hover:-translate-y-px hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva sm:px-5">Salir</button>
@@ -71,6 +74,9 @@
                     <a href="{{ route('cuenta') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Mi cuenta</a>
                     @if (auth()->user()?->esAdministrador())
                         <a href="{{ route('administracion.resumen') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Administración</a>
+                    @endif
+                    @if (auth()->user()?->esArtesano() || auth()->user()?->tienda)
+                        <a href="{{ route('mi-tienda.resumen') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Mi tienda</a>
                     @endif
                     <form method="POST" action="{{ route('salir') }}">
                         @csrf
@@ -131,6 +137,23 @@
                         <h2 id="titulo-administracion" class="font-titulares text-2xl font-semibold">Administración</h2>
                         <p class="mt-5 leading-relaxed text-tinta/70">Gestiona productos, categorías y usuarios de la tienda desde el panel.</p>
                         <a href="{{ route('administracion.resumen') }}" class="mt-6 inline-block boton-principal rounded-full px-6 py-3 font-semibold text-white shadow-md shadow-terracota/25 transition hover:-translate-y-0.5 hover:bg-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Ir al panel</a>
+                    </section>
+                @endif
+
+                @if ($usuario->tienda)
+                    <section data-revelar class="tarjeta-moderna rounded-3xl border border-arena bg-white p-5 shadow-sm sm:p-7" aria-labelledby="titulo-mi-tienda">
+                        <h2 id="titulo-mi-tienda" class="font-titulares text-2xl font-semibold">Mi tienda</h2>
+                        <p class="mt-5 leading-relaxed text-tinta/70">{{ $usuario->tienda->nombre }} · Plan {{ $usuario->tienda->plan_formateado }}. Gestiona tus productos y tu escaparate.</p>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <a href="{{ route('mi-tienda.resumen') }}" class="inline-flex min-h-11 items-center justify-center boton-principal rounded-full px-5 py-2.5 font-semibold text-white shadow-md shadow-terracota/25 transition hover:-translate-y-0.5 hover:bg-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota max-sm:w-full">Ir a mi tienda</a>
+                            <a href="{{ route('tienda.mostrar', $usuario->tienda->slug) }}" class="inline-flex min-h-11 items-center justify-center rounded-full border border-arena bg-white px-5 py-2.5 font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota max-sm:w-full">Ver página pública</a>
+                        </div>
+                    </section>
+                @elseif (! $usuario->esAdministrador())
+                    <section data-revelar class="tarjeta-moderna rounded-3xl border border-arena bg-white p-5 shadow-sm sm:p-7" aria-labelledby="titulo-crear-tienda">
+                        <h2 id="titulo-crear-tienda" class="font-titulares text-2xl font-semibold">Vende en ArteLocal</h2>
+                        <p class="mt-5 leading-relaxed text-tinta/70">Crea tu tienda con el plan Semilla y sube hasta 10 productos sin coste.</p>
+                        <a href="{{ route('mi-tienda.crear') }}" class="mt-6 inline-block boton-principal rounded-full px-6 py-3 font-semibold text-white shadow-md shadow-terracota/25 transition hover:-translate-y-0.5 hover:bg-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Crear mi tienda</a>
                     </section>
                 @endif
 

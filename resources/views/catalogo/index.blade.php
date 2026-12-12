@@ -41,6 +41,9 @@
                     @if (auth()->user()?->esAdministrador())
                         <a href="{{ route('administracion.resumen') }}" class="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:bg-crema hover:text-terracota sm:inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Administración</a>
                     @endif
+                    @if (auth()->user()?->esArtesano() || auth()->user()?->tienda)
+                        <a href="{{ route('mi-tienda.resumen') }}" class="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:bg-crema hover:text-terracota sm:inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Mi tienda</a>
+                    @endif
                     <form method="POST" action="{{ route('salir') }}">
                         @csrf
                         <button type="submit" class="hidden min-h-11 items-center whitespace-nowrap boton-secundario rounded-full border-2 border-oliva bg-white px-4 py-2 text-sm sm:inline-flex font-semibold text-oliva transition hover:-translate-y-px hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva sm:px-5">Salir</button>
@@ -71,6 +74,9 @@
                     <a href="{{ route('cuenta') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Mi cuenta</a>
                     @if (auth()->user()?->esAdministrador())
                         <a href="{{ route('administracion.resumen') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Administración</a>
+                    @endif
+                    @if (auth()->user()?->esArtesano() || auth()->user()?->tienda)
+                        <a href="{{ route('mi-tienda.resumen') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Mi tienda</a>
                     @endif
                     <form method="POST" action="{{ route('salir') }}">
                         @csrf
@@ -194,6 +200,9 @@
                                 <div class="flex flex-1 flex-col p-5 sm:p-6">
                                     <p class="text-xs font-bold tracking-widest {{ ($tonos[$producto->categoria->slug] ?? 'terracota') === 'oliva' ? 'text-oliva' : 'text-terracota' }} uppercase">{{ $producto->categoria->nombre }}</p>
                                     <h2 class="mt-2 font-titulares text-xl leading-snug font-semibold"><a href="{{ route('producto.mostrar', $producto) }}" class="rounded-md transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">{{ $producto->nombre }}</a></h2>
+                                    @if ($producto->tienda)
+                                        <p class="mt-1.5 text-sm font-medium text-tinta/60">de <a href="{{ route('tienda.mostrar', $producto->tienda->slug) }}" class="font-semibold text-oliva underline-offset-4 transition hover:text-terracota hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">{{ $producto->tienda->nombre }}</a></p>
+                                    @endif
                                     <p class="mt-2 line-clamp-3 leading-relaxed text-tinta/70">{{ $producto->descripcion }}</p>
                                     <div class="mt-auto flex items-end justify-between gap-3 pt-6">
                                         <p class="font-titulares text-2xl font-bold text-terracota-oscuro">{{ $producto->precio_formateado }}</p>
@@ -245,6 +254,9 @@
                         <li><a href="{{ route('cuenta') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Mi cuenta</a></li>
                         @if (auth()->user()?->esAdministrador())
                             <li><a href="{{ route('administracion.resumen') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Administración</a></li>
+                        @endif
+                        @if (auth()->user()?->esArtesano() || auth()->user()?->tienda)
+                            <li><a href="{{ route('mi-tienda.resumen') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Mi tienda</a></li>
                         @endif
                     @endauth
                     <li><a href="{{ route('carrito.index') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Carrito</a></li>

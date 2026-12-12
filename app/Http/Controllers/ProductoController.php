@@ -11,9 +11,9 @@ class ProductoController extends Controller
     {
         abort_if(! $producto->activo, 404);
 
-        $producto->load('categoria');
+        $producto->load(['categoria', 'tienda']);
 
-        $relacionados = Producto::with('categoria')
+        $relacionados = Producto::with(['categoria', 'tienda'])
             ->where('categoria_id', $producto->categoria_id)
             ->where('activo', true)
             ->whereKeyNot($producto->id)

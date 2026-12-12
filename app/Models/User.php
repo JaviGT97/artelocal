@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
@@ -27,6 +28,11 @@ class User extends Authenticatable
     public function direcciones(): HasMany
     {
         return $this->hasMany(Direccion::class);
+    }
+
+    public function tienda(): HasOne
+    {
+        return $this->hasOne(Tienda::class);
     }
 
     public function esAdministrador(): bool

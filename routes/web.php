@@ -4,6 +4,9 @@ use App\Http\Controllers\Administracion\CategoriasController;
 use App\Http\Controllers\Administracion\PanelController;
 use App\Http\Controllers\Administracion\ProductosController;
 use App\Http\Controllers\Administracion\UsuariosController;
+use App\Http\Controllers\Artesano\PanelController as PanelArtesanoController;
+use App\Http\Controllers\Artesano\ProductosController as ProductosArtesanoController;
+use App\Http\Controllers\Artesano\TiendaController as TiendaArtesanoController;
 use App\Http\Controllers\AutenticacionController;
 use App\Http\Controllers\CarritoController;
 use App\Http\Controllers\CatalogoController;
@@ -12,6 +15,7 @@ use App\Http\Controllers\DireccionController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\ProductoController;
+use App\Http\Controllers\TiendaController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -20,6 +24,7 @@ Route::get('/', function () {
 
 Route::get('/catalogo', [CatalogoController::class, 'index'])->name('catalogo.index');
 Route::get('/producto/{producto}', [ProductoController::class, 'mostrar'])->name('producto.mostrar');
+Route::get('/tienda/{slug}', [TiendaController::class, 'mostrar'])->name('tienda.mostrar');
 
 Route::get('/carrito', [CarritoController::class, 'index'])->name('carrito.index');
 Route::post('/carrito/anadir/{producto}', [CarritoController::class, 'anadir'])->name('carrito.anadir');
@@ -71,4 +76,22 @@ Route::middleware(['auth', 'administrador'])->prefix('administracion')->name('ad
     Route::delete('/categorias/{categoria}', [CategoriasController::class, 'eliminar'])->name('categorias.eliminar');
     Route::get('/usuarios', [UsuariosController::class, 'index'])->name('usuarios.index');
     Route::patch('/usuarios/{usuario}/rol', [UsuariosController::class, 'actualizarRol'])->name('usuarios.rol');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/mi-tienda/crear', [TiendaArtesanoController::class, 'crear'])->name('mi-tienda.crear');
+    Route::post('/mi-tienda', [TiendaArtesanoController::class, 'guardar'])->name('mi-tienda.guardar');
+});
+
+Route::middleware(['auth', 'artesano'])->prefix('mi-tienda')->name('mi-tienda.')->group(function () {
+    Route::get('/', [PanelArtesanoController::class, 'index'])->name('resumen');
+    Route::get('/editar-tienda', [TiendaArtesanoController::class, 'editar'])->name('tienda.editar');
+    Route::patch('/tienda', [TiendaArtesanoController::class, 'actualizar'])->name('tienda.actualizar');
+    Route::get('/productos', [ProductosArtesanoController::class, 'index'])->name('productos.index');
+    Route::get('/productos/crear', [ProductosArtesanoController::class, 'crear'])->name('productos.crear');
+    Route::post('/productos', [ProductosArtesanoController::class, 'guardar'])->name('productos.guardar');
+    Route::get('/productos/{producto}/editar', [ProductosArtesanoController::class, 'editar'])->name('productos.editar');
+    Route::patch('/productos/{producto}', [ProductosArtesanoController::class, 'actualizar'])->name('productos.actualizar');
+    Route::post('/productos/{producto}/alternar', [ProductosArtesanoController::class, 'alternar'])->name('productos.alternar');
+    Route::delete('/productos/{producto}', [ProductosArtesanoController::class, 'eliminar'])->name('productos.eliminar');
 });

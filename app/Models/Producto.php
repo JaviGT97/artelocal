@@ -12,6 +12,7 @@ class Producto extends Model
 
     protected $fillable = [
         'categoria_id',
+        'tienda_id',
         'nombre',
         'descripcion',
         'precio_centimos',
@@ -32,6 +33,11 @@ class Producto extends Model
     public function categoria(): BelongsTo
     {
         return $this->belongsTo(Categoria::class);
+    }
+
+    public function tienda(): BelongsTo
+    {
+        return $this->belongsTo(Tienda::class);
     }
 
     protected function precioFormateado(): Attribute

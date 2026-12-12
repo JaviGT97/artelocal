@@ -9,6 +9,9 @@ class CuentaController extends Controller
 {
     public function index(Request $peticion): View
     {
-        return view('cuenta.index', ['usuario' => $peticion->user()]);
+        $usuario = $peticion->user();
+        $usuario->load('tienda');
+
+        return view('cuenta.index', ['usuario' => $usuario]);
     }
 }

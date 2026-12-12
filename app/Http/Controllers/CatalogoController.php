@@ -29,7 +29,7 @@ class CatalogoController extends Controller
         $categorias = Categoria::orderBy('nombre')->get();
         $termino = $this->terminoNormalizado($buscar);
 
-        $consulta = Producto::with('categoria')
+        $consulta = Producto::with(['categoria', 'tienda'])
             ->join('categorias', 'categorias.id', '=', 'productos.categoria_id')
             ->where('productos.activo', true)
             ->when($categoriaActiva !== null, fn ($consulta) => $consulta->where('productos.categoria_id', $categoriaActiva->id))

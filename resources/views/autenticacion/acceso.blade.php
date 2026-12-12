@@ -10,41 +10,47 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-white font-texto text-tinta antialiased">
+<body class="flex min-h-screen flex-col bg-white font-texto text-tinta antialiased">
     <div id="app"></div>
 
     <header class="sticky top-0 z-40 border-b border-arena/80 bg-white/90 shadow-[0_1px_12px_rgb(34_28_21/0.04)] backdrop-blur">
-        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-            <a href="/" class="flex items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota" aria-label="ArteLocal, ir al inicio">
+        <div class="mx-auto flex max-w-[90rem] items-center justify-between gap-4 px-6 py-3.5 sm:px-8 lg:px-10">
+            <a href="/" class="flex shrink-0 items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota" aria-label="ArteLocal, ir al inicio">
                 <span class="flex h-10 w-10 items-center justify-center rounded-t-full rounded-b-xl bg-gradient-to-b from-terracota-claro to-terracota font-titulares text-xl font-bold text-white shadow-sm" aria-hidden="true">A</span>
                 <span class="font-titulares text-2xl font-bold tracking-tight">Arte<span class="text-terracota">Local</span></span>
             </a>
-            <nav class="hidden items-center gap-8 text-sm font-medium md:flex" aria-label="Navegación principal">
-                <a href="/" class="enlace-nav rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Inicio</a>
-                <a href="/#categorias" class="enlace-nav rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Categorías</a>
-                <a href="{{ route('catalogo.index') }}" class="enlace-nav rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Catálogo</a>
-                <a href="/#artesanos" class="enlace-nav rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Para artesanos</a>
-                <a href="/#planes" class="enlace-nav rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Planes</a>
+            <nav class="hidden items-center gap-5 text-sm font-medium lg:flex xl:gap-8" aria-label="Navegación principal">
+                <a href="/" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Inicio</a>
+                <a href="/#categorias" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Categorías</a>
+                <a href="{{ route('catalogo.index') }}" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Catálogo</a>
+                <a href="/#artesanos" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Para artesanos</a>
+                <a href="/#planes" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Planes</a>
             </nav>
             <div class="flex items-center gap-2 sm:gap-3">
+                <a href="{{ route('carrito.index') }}" class="inline-flex items-center whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Carrito
+                    @if (array_sum(session('carrito', [])) > 0)
+                        <span class="ml-1.5 inline-flex min-w-6 items-center justify-center rounded-full bg-terracota px-1.5 py-0.5 text-xs font-bold text-white">{{ array_sum(session('carrito', [])) }}</span>
+                    @endif
+                </a>
                 @guest
-                    <a href="{{ route('acceso') }}" class="rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Acceder</a>
-                    <a href="{{ route('registro') }}" class="rounded-full bg-terracota px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-px hover:bg-terracota-oscuro hover:shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-5">Registrarse</a>
+                    <a href="{{ route('acceso') }}" class="whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Acceder</a>
+                    <a href="{{ route('registro') }}" class="hidden whitespace-nowrap rounded-full border-2 border-oliva bg-white px-4 py-2 text-sm font-semibold text-oliva transition hover:-translate-y-px hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva sm:inline-block sm:px-5">Registrarse</a>
                 @endguest
                 @auth
-                    <a href="{{ route('cuenta') }}" class="rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Mi cuenta</a>
+                    <a href="{{ route('cuenta') }}" class="whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Mi cuenta</a>
                     <form method="POST" action="{{ route('salir') }}">
                         @csrf
-                        <button type="submit" class="rounded-full bg-terracota px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-px hover:bg-terracota-oscuro hover:shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-5">Salir</button>
+                        <button type="submit" class="whitespace-nowrap rounded-full border-2 border-oliva bg-white px-4 py-2 text-sm font-semibold text-oliva transition hover:-translate-y-px hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva sm:px-5">Salir</button>
                     </form>
                 @endauth
+                <a href="/#artesanos" class="hidden whitespace-nowrap rounded-full bg-terracota px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-px hover:bg-terracota-oscuro hover:shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota xl:inline-block xl:px-5">Vender en ArteLocal</a>
             </div>
         </div>
     </header>
 
-    <main class="relative overflow-hidden bg-gradient-to-b from-crema via-crema/70 to-white">
+    <main class="relative flex-1 overflow-hidden bg-gradient-to-b from-crema via-crema/70 to-white">
         <div class="patron-puntos absolute inset-y-0 right-0 hidden w-2/5 opacity-60 lg:block" aria-hidden="true"></div>
-        <div class="relative mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
+        <div class="relative mx-auto max-w-[90rem] px-6 py-14 sm:px-8 lg:px-10 lg:py-20">
             <div class="mx-auto max-w-md rounded-[2rem] border border-arena bg-white p-7 shadow-[0_24px_50px_-24px_rgb(140_59_26/0.4)] sm:p-9">
                 <p class="flex items-center gap-3 text-sm font-bold tracking-widest text-terracota uppercase">
                     <span class="h-px w-10 bg-terracota" aria-hidden="true"></span>
@@ -82,7 +88,7 @@
     </main>
 
     <footer class="border-t border-arena bg-white">
-        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-tinta/65 sm:flex-row sm:px-8">
+        <div class="mx-auto flex max-w-[90rem] flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-tinta/65 sm:flex-row sm:px-8 lg:px-10">
             <p><span class="font-titulares text-lg font-bold text-tinta">Arte<span class="text-terracota">Local</span></span> · Del taller a tu casa, desde Andalucía.</p>
             <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2" aria-label="Enlaces legales">
                 <a href="#" class="transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Aviso legal</a>

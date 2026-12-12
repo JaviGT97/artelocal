@@ -23,6 +23,7 @@
                 <a href="/" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Inicio</a>
                 <a href="/#categorias" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Categorías</a>
                 <a href="{{ route('catalogo.index') }}" aria-current="page" aria-current="page" class="enlace-nav enlace-nav-activo whitespace-nowrap rounded-md py-1 font-semibold text-terracota transition hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Catálogo</a>
+                <a href="{{ route(\'tiendas.index\') }}" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Tiendas</a>
                 <a href="/#artesanos" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Para artesanos</a>
                 <a href="/#planes" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Planes</a>
             </nav>
@@ -59,6 +60,7 @@
                 <a href="/" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Inicio</a>
                 <a href="/#categorias" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Categorías</a>
                 <a href="{{ route('catalogo.index') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Catálogo</a>
+                <a href="{{ route(\'tiendas.index\') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Tiendas</a>
                 <a href="/#artesanos" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Para artesanos</a>
                 <a href="/#planes" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Planes</a>
                 <a href="{{ route('carrito.index') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Carrito
@@ -135,7 +137,16 @@
                         <h1 class="mt-3 font-titulares text-4xl font-bold tracking-tight text-balance sm:text-5xl">{{ $producto->nombre }}</h1>
                         <p class="mt-5 text-lg leading-relaxed text-tinta/75">{{ $producto->descripcion }}</p>
                         @if ($producto->tienda)
-                            <p class="mt-4 font-medium text-tinta/70">Vendido por <a href="{{ route('tienda.mostrar', $producto->tienda->slug) }}" class="font-semibold text-oliva underline-offset-4 transition hover:text-terracota hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">{{ $producto->tienda->nombre }}</a>@if ($producto->tienda->localidad) · {{ $producto->tienda->localidad }}@endif</p>
+                            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-arena bg-crema/70 p-4">
+                                <div class="flex items-center gap-3">
+                                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-t-full rounded-b-xl bg-oliva font-titulares text-lg font-bold text-white" aria-hidden="true">{{ mb_strtoupper(mb_substr($producto->tienda->nombre, 0, 1)) }}</span>
+                                    <div>
+                                        <p class="text-xs font-bold tracking-widest text-tinta/55 uppercase">Vendido por</p>
+                                        <p class="font-titulares text-lg leading-tight font-semibold">{{ $producto->tienda->nombre }}@if ($producto->tienda->localidad)<span class="text-sm font-medium text-tinta/60"> · {{ $producto->tienda->localidad }}</span>@endif</p>
+                                    </div>
+                                </div>
+                                <a href="{{ route('tienda.mostrar', $producto->tienda->slug) }}" class="inline-flex min-h-11 items-center rounded-full border-2 border-oliva bg-white px-5 py-2 text-sm font-semibold text-oliva transition hover:bg-oliva hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva">Ver la tienda</a>
+                            </div>
                         @endif
                         <p class="texto-degradado mt-7 font-titulares text-5xl font-bold">{{ $producto->precio_formateado }}</p>
                         <p class="mt-2 text-sm font-medium text-tinta/60">
@@ -230,6 +241,7 @@
                     <li><a href="/" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Inicio</a></li>
                     <li><a href="/#categorias" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Categorías</a></li>
                     <li><a href="{{ route('catalogo.index') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Catálogo</a></li>
+                    <li><a href="{{ route('tiendas.index') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Tiendas</a></li>
                     <li><a href="/#artesanos" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Para artesanos</a></li>
                     <li><a href="/#planes" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Planes</a></li>
                 </ul>

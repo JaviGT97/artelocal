@@ -85,7 +85,7 @@
             <h1 class="mt-4 font-titulares text-4xl font-bold tracking-tight text-balance sm:text-5xl">Añadir una dirección</h1>
             <p class="mt-4 max-w-2xl text-lg leading-relaxed text-tinta/70">La primera dirección que guardes quedará como predeterminada automáticamente.</p>
 
-            <div class="mt-8 grid items-start gap-6 lg:mt-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(24rem,0.95fr)] xl:gap-8">
+            <div class="mt-8 grid items-start gap-6 lg:mt-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:gap-10">
             <section data-revelar class="tarjeta-moderna rounded-3xl border border-arena bg-white p-5 shadow-sm sm:p-7" aria-labelledby="titulo-formulario">
                 <h2 id="titulo-formulario" class="sr-only">Añadir una dirección</h2>
                 <form method="POST" action="{{ route('cuenta.direcciones.guardar') }}" class="space-y-5" novalidate>

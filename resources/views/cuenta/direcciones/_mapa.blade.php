@@ -70,14 +70,5 @@
         <noscript>
             <p class="mt-3 rounded-2xl bg-terracota-suave px-4 py-3 text-sm leading-relaxed font-medium text-terracota-oscuro">Sin JavaScript el mapa y la ubicación no están disponibles, pero puedes completar y guardar la dirección igualmente.</p>
         </noscript>
-
-        <div class="mt-6 rounded-3xl border border-oliva/20 bg-oliva-suave/50 p-5">
-            <h3 class="font-titulares text-xl font-semibold tracking-tight text-tinta">Para que llegue sin vueltas</h3>
-            <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-tinta/75">
-                <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span><span>Revisa que el pin caiga en tu calle y no en una paralela.</span></li>
-                <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span><span>Añade piso y puerta si el repartidor tiene que subir.</span></li>
-                <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span><span>Comprueba el código postal: un dígito cambiado manda el paquete a otro barrio.</span></li>
-            </ul>
-        </div>
     </div>
 </aside>

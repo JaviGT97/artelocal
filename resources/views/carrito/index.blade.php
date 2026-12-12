@@ -153,7 +153,7 @@
 
 
     <footer class="bg-tinta text-white">
-        <div class="mx-auto grid max-w-[90rem] gap-12 px-6 py-16 sm:px-8 lg:px-10 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div class="mx-auto grid max-w-[90rem] gap-10 px-6 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-14 lg:px-10">
             <div>
                 <a href="/" class="inline-flex items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave" aria-label="ArteLocal, ir al inicio">
                     <span class="flex h-10 w-10 items-center justify-center rounded-t-full rounded-b-xl bg-terracota font-titulares text-xl font-bold text-white" aria-hidden="true">A</span>
@@ -172,6 +172,19 @@
                     <li><a href="/#planes" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Planes</a></li>
                 </ul>
             </nav>
+            <nav aria-label="Tu cuenta en ArteLocal">
+                <p class="font-titulares text-lg font-semibold">Tu cuenta</p>
+                <ul class="mt-5 space-y-3 text-white/75">
+                    @guest
+                        <li><a href="{{ route('acceso') }}" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Acceder</a></li>
+                        <li><a href="{{ route('registro') }}" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Registrarse</a></li>
+                    @endguest
+                    @auth
+                        <li><a href="{{ route('cuenta') }}" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Mi cuenta</a></li>
+                    @endauth
+                    <li><a href="{{ route('carrito.index') }}" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Carrito</a></li>
+                </ul>
+            </nav>
             <nav aria-label="Información legal">
                 <p class="font-titulares text-lg font-semibold">Legal</p>
                 <ul class="mt-5 space-y-3 text-white/75">
@@ -183,9 +196,8 @@
             </nav>
         </div>
         <div class="border-t border-white/15">
-            <div class="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-3 px-6 py-6 text-sm text-white/60 sm:px-8 lg:px-10">
-                <p>ArteLocal es un proyecto intermodular del Grado Superior de Desarrollo de Aplicaciones Web, en construcción paso a paso.</p>
-                <p class="font-medium text-white/50">Andalucía</p>
+            <div class="mx-auto max-w-[90rem] px-6 py-6 text-sm text-white/60 sm:px-8 lg:px-10">
+                <p>© 2026 ArteLocal · Proyecto intermodular del Grado Superior de Desarrollo de Aplicaciones Web, en construcción paso a paso.</p>
             </div>
         </div>
     </footer>

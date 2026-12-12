@@ -89,7 +89,7 @@
 
     <footer class="border-t border-arena bg-white">
         <div class="mx-auto flex max-w-[90rem] flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-tinta/65 sm:flex-row sm:px-8 lg:px-10">
-            <p><span class="font-titulares text-lg font-bold text-tinta">Arte<span class="text-terracota">Local</span></span> · Del taller a tu casa, desde Andalucía.</p>
+            <p><span class="font-titulares text-lg font-bold text-tinta">Arte<span class="text-terracota">Local</span></span> · Del taller a tu casa, desde Andalucía. <span class="text-tinta/50">© 2026</span></p>
             <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2" aria-label="Enlaces legales">
                 <a href="#" class="transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Aviso legal</a>
                 <a href="#" class="transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Privacidad</a>

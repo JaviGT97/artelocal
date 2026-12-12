@@ -42,6 +42,14 @@ class RegistroActividad extends Model
             'cambiar_plan' => 'Cambio de plan',
             'cambiar_rol' => 'Cambio de rol',
             'registrar_usuario' => 'Registro de usuario',
+            'anadir_carrito' => 'Añadir al carrito',
+            'quitar_carrito' => 'Quitar del carrito',
+            'actualizar_carrito' => 'Actualizar carrito',
+            'vaciar_carrito' => 'Vaciar carrito',
+            'cambiar_contrasena' => 'Cambio de contraseña',
+            'marcar_predeterminada' => 'Dirección predeterminada',
+            'iniciar_sesion' => 'Inicio de sesión',
+            'cerrar_sesion' => 'Cierre de sesión',
         ];
     }
 
@@ -52,6 +60,10 @@ class RegistroActividad extends Model
             'tienda' => 'Tienda',
             'producto' => 'Producto',
             'categoria' => 'Categoría',
+            'carrito' => 'Carrito',
+            'perfil' => 'Perfil',
+            'direccion' => 'Dirección',
+            'sesion' => 'Sesión',
         ];
     }
 

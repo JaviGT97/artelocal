@@ -123,7 +123,7 @@
             @else
                 <a href="{{ $registros->previousPageUrl() }}" class="inline-flex min-h-11 items-center rounded-full border border-arena bg-white px-5 py-2 font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Anterior</a>
             @endif
-            <span class="font-semibold text-tinta/70">Página {{ $registros->currentPage() }} de {{ $registros->lastPage() }} · {{ $registros->total() }} registros</span>
+            <span class="font-semibold text-tinta/70">Página {{ $registros->currentPage() }} de {{ $registros->lastPage() }} · {{ $registros->total() }} {{ $registros->total() === 1 ? 'registro' : 'registros' }}</span>
             @if ($registros->hasMorePages())
                 <a href="{{ $registros->nextPageUrl() }}" class="inline-flex min-h-11 items-center rounded-full border border-arena bg-white px-5 py-2 font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Siguiente</a>
             @else

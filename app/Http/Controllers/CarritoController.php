@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Producto;
+use App\Servicios\RegistroActividadServicio;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -72,10 +73,22 @@ class CarritoController extends Controller
         }
 
         $carrito = $this->obtenerCarrito($peticion);
-        $cantidadPedida = ($carrito[$producto->id] ?? 0) + ($datos['cantidad'] ?? 1);
+        $cantidadAnterior = $carrito[$producto->id] ?? 0;
+        $cantidadPedida = $cantidadAnterior + ($datos['cantidad'] ?? 1);
         $cantidadFinal = min($cantidadPedida, $producto->existencias);
         $carrito[$producto->id] = $cantidadFinal;
         $peticion->session()->put('carrito', $carrito);
+
+        if ($cantidadFinal > $cantidadAnterior) {
+            $unidades = $cantidadFinal - $cantidadAnterior;
+            RegistroActividadServicio::registrar(
+                'anadir_carrito',
+                'carrito',
+                $producto->id,
+                $this->nombreActor($peticion).' añadió '.$unidades.' '.($unidades === 1 ? 'unidad' : 'unidades').' de «'.$producto->nombre.'» al carrito.',
+                ['producto' => $producto->nombre, 'unidades_anadidas' => $unidades, 'cantidad_en_carrito' => $cantidadFinal]
+            );
+        }
 
         if ($cantidadFinal < $cantidadPedida) {
             return back()->with('aviso', 'Solo quedan '.$producto->existencias.' unidades de «'.$producto->nombre.'» en el taller; hemos dejado tu carrito en ese máximo.');
@@ -96,9 +109,21 @@ class CarritoController extends Controller
 
         $carrito = $this->obtenerCarrito($peticion);
 
+        $cantidadAnterior = $carrito[$producto->id] ?? 0;
+
         if ($datos['cantidad'] === 0 || ! $producto->activo || $producto->existencias === 0) {
             unset($carrito[$producto->id]);
             $peticion->session()->put('carrito', $carrito);
+
+            if ($cantidadAnterior > 0) {
+                RegistroActividadServicio::registrar(
+                    'quitar_carrito',
+                    'carrito',
+                    $producto->id,
+                    $this->nombreActor($peticion).' quitó «'.$producto->nombre.'» del carrito.',
+                    ['producto' => $producto->nombre, 'cantidad_anterior' => $cantidadAnterior]
+                );
+            }
 
             return back()->with('mensaje', '«'.$producto->nombre.'» se ha retirado de tu carrito.');
         }
@@ -106,6 +131,16 @@ class CarritoController extends Controller
         $cantidadFinal = min($datos['cantidad'], $producto->existencias);
         $carrito[$producto->id] = $cantidadFinal;
         $peticion->session()->put('carrito', $carrito);
+
+        if ($cantidadFinal !== $cantidadAnterior) {
+            RegistroActividadServicio::registrar(
+                'actualizar_carrito',
+                'carrito',
+                $producto->id,
+                $this->nombreActor($peticion).' cambió la cantidad de «'.$producto->nombre.'» en el carrito de '.$cantidadAnterior.' a '.$cantidadFinal.'.',
+                ['producto' => $producto->nombre, 'cantidad_anterior' => $cantidadAnterior, 'cantidad_nueva' => $cantidadFinal]
+            );
+        }
 
         if ($cantidadFinal < $datos['cantidad']) {
             return back()->with('aviso', 'Solo quedan '.$producto->existencias.' unidades de «'.$producto->nombre.'» en el taller; hemos dejado tu carrito en ese máximo.');
@@ -117,17 +152,45 @@ class CarritoController extends Controller
     public function quitar(Request $peticion, Producto $producto): RedirectResponse
     {
         $carrito = $this->obtenerCarrito($peticion);
+        $cantidadAnterior = $carrito[$producto->id] ?? 0;
         unset($carrito[$producto->id]);
         $peticion->session()->put('carrito', $carrito);
+
+        if ($cantidadAnterior > 0) {
+            RegistroActividadServicio::registrar(
+                'quitar_carrito',
+                'carrito',
+                $producto->id,
+                $this->nombreActor($peticion).' quitó «'.$producto->nombre.'» del carrito.',
+                ['producto' => $producto->nombre, 'cantidad_anterior' => $cantidadAnterior]
+            );
+        }
 
         return back()->with('mensaje', '«'.$producto->nombre.'» se ha retirado de tu carrito.');
     }
 
     public function vaciar(Request $peticion): RedirectResponse
     {
+        $carrito = $this->obtenerCarrito($peticion);
         $peticion->session()->forget('carrito');
 
+        if ($carrito !== []) {
+            $unidades = array_sum($carrito);
+            RegistroActividadServicio::registrar(
+                'vaciar_carrito',
+                'carrito',
+                null,
+                $this->nombreActor($peticion).' vació el carrito con '.$unidades.' '.($unidades === 1 ? 'unidad' : 'unidades').'.',
+                ['lineas' => count($carrito), 'unidades' => $unidades]
+            );
+        }
+
         return back()->with('mensaje', 'Tu carrito se ha vaciado.');
+    }
+
+    private function nombreActor(Request $peticion): string
+    {
+        return $peticion->user()?->name ?? 'Un invitado';
     }
 
     private function obtenerCarrito(Request $peticion): array

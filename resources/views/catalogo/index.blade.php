@@ -124,7 +124,7 @@
                 <h1 class="mt-4 font-titulares text-4xl font-bold tracking-tight text-balance sm:text-5xl">{{ $categoriaActiva?->nombre ?? 'Piezas con historia, cerca de casa' }}</h1>
                 <p class="mt-4 max-w-2xl text-lg leading-relaxed text-tinta/70">{{ $categoriaActiva?->descripcion ?? 'Productos de pequeños talleres andaluces, hechos a mano y vendidos sin intermediarios abusivos. Elige un oficio o mira la tienda entera.' }}</p>
                 <p class="mt-3 text-base font-medium text-tinta/65" aria-live="polite">
-                    {{ $productos->count() }} {{ $productos->count() === 1 ? 'producto encontrado' : 'productos encontrados' }}@if ($buscar !== '') para «{{ $buscar }}»@endif{{ $categoriaActiva !== null ? ' en '.$categoriaActiva->nombre : ' en la tienda' }}
+                    {{ $productos->count() }} {{ $productos->count() === 1 ? 'producto encontrado' : 'productos encontrados' }}@if ($buscar !== '') para «{{ $buscar }}»@endif{{ $categoriaActiva !== null ? ' en '.$categoriaActiva->nombre : ' en el catálogo' }}
                 </p>
 
                 <form method="GET" action="{{ route('catalogo.index') }}" class="mt-8 flex flex-col gap-3 rounded-3xl border border-arena bg-white/85 p-3 shadow-sm backdrop-blur sm:flex-row sm:items-end sm:p-4" role="search">

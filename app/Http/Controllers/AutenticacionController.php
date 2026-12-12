@@ -64,11 +64,33 @@ class AutenticacionController extends Controller
 
         $peticion->session()->regenerate();
 
+        RegistroActividadServicio::registrar(
+            'iniciar_sesion',
+            'sesion',
+            Auth::id(),
+            Auth::user()->name.' inició sesión en ArteLocal.',
+            ['rol' => Auth::user()->rol],
+            Auth::user()
+        );
+
         return redirect()->intended(route('cuenta'))->with('mensaje', 'Hola de nuevo, '.Auth::user()->name.'.');
     }
 
     public function salir(Request $peticion): RedirectResponse
     {
+        $usuario = $peticion->user();
+
+        if ($usuario !== null) {
+            RegistroActividadServicio::registrar(
+                'cerrar_sesion',
+                'sesion',
+                $usuario->id,
+                $usuario->name.' cerró sesión en ArteLocal.',
+                ['rol' => $usuario->rol],
+                $usuario
+            );
+        }
+
         Auth::logout();
         $peticion->session()->invalidate();
         $peticion->session()->regenerateToken();

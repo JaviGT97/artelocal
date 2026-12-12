@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Política de cookies de ArteLocal: solo cookies técnicas necesarias, sin publicidad ni analítica activa.">
+    <meta name="description" content="Política de cookies de ArteLocal: cookies técnicas necesarias y Google Maps solo tras tu clic, sin publicidad ni analítica activa.">
     <title>Política de cookies — ArteLocal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,7 +83,7 @@
                 Información legal
             </p>
             <h1 class="mt-4 font-titulares text-4xl font-bold tracking-tight text-balance sm:text-5xl">Política de cookies</h1>
-            <p class="mt-4 max-w-2xl text-lg leading-relaxed text-tinta/70">ArteLocal solo usa las cookies imprescindibles para funcionar. Aquí tienes cuáles son, sin rodeos.</p>
+            <p class="mt-4 max-w-2xl text-lg leading-relaxed text-tinta/70">ArteLocal usa las cookies imprescindibles para funcionar y solo carga Google Maps si tú lo pides. Aquí tienes el detalle, sin rodeos.</p>
             <p class="mt-5 inline-flex flex-wrap items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-tinta/70 ring-1 ring-arena">
                 Última actualización: 12 de diciembre de 2026
                 <span class="rounded-full bg-terracota-suave px-2.5 py-0.5 text-xs font-bold text-terracota-oscuro">Proyecto en construcción</span>
@@ -95,6 +95,7 @@
                     <ul class="mt-3 space-y-1">
                             <li><a href="#que-son" class="flex min-h-11 items-center rounded-xl px-3 py-2 font-medium text-tinta/75 transition hover:bg-crema hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Qué son las cookies</a></li>
                             <li><a href="#cuales" class="flex min-h-11 items-center rounded-xl px-3 py-2 font-medium text-tinta/75 transition hover:bg-crema hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Cookies que usa ArteLocal</a></li>
+                            <li><a href="#mapa" class="flex min-h-11 items-center rounded-xl px-3 py-2 font-medium text-tinta/75 transition hover:bg-crema hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Mapa y ubicación</a></li>
                             <li><a href="#sin-publicidad" class="flex min-h-11 items-center rounded-xl px-3 py-2 font-medium text-tinta/75 transition hover:bg-crema hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Sin publicidad ni analítica activa</a></li>
                             <li><a href="#gestion" class="flex min-h-11 items-center rounded-xl px-3 py-2 font-medium text-tinta/75 transition hover:bg-crema hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Cómo gestionarlas</a></li>
                             <li><a href="#actualizaciones" class="flex min-h-11 items-center rounded-xl px-3 py-2 font-medium text-tinta/75 transition hover:bg-crema hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Actualizaciones</a></li>
@@ -109,7 +110,7 @@
 
                     <section id="cuales" class="scroll-mt-28">
                         <h2 class="font-titulares text-2xl font-semibold tracking-tight sm:text-3xl">Cookies que usa ArteLocal</h2>
-                        <p class="mt-4 leading-relaxed text-tinta/75">Todas las cookies actuales son técnicas y necesarias para que la tienda funcione. No requieren consentimiento según la normativa, pero aun así te informamos y te dejamos elegir en el aviso que aparece al entrar.</p>                        <div class="mt-5 overflow-x-auto rounded-2xl border border-arena">
+                        <p class="mt-4 leading-relaxed text-tinta/75">Las cookies propias de ArteLocal son técnicas y necesarias para que la tienda funcione. No requieren consentimiento según la normativa, pero aun así te informamos y te dejamos elegir en el aviso que aparece al entrar. El mapa opcional de Google se explica aparte porque solo se carga tras tu clic.</p>                        <div class="mt-5 overflow-x-auto rounded-2xl border border-arena">
                             <table class="w-full min-w-[34rem] text-left text-sm">
                                 <thead>
                                     <tr class="bg-crema text-tinta">
@@ -134,9 +135,20 @@
                                         <td class="px-4 py-3">Recordar si aceptaste o rechazaste este aviso para no repetirlo.</td>
                                         <td class="px-4 py-3">180 días.</td>
                                     </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 font-semibold text-tinta">Google Maps (tercero, opcional)</td>
+                                        <td class="px-4 py-3">Mostrar el mapa de una dirección. Solo se carga si pulsas «Mostrar mapa» y Google puede instalar sus propias cookies de terceros.</td>
+                                        <td class="px-4 py-3">La que determine Google.</td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
+                    </section>
+
+                    <section id="mapa" class="scroll-mt-28">
+                        <h2 class="font-titulares text-2xl font-semibold tracking-tight sm:text-3xl">Mapa y ubicación</h2>
+                        <p class="mt-4 leading-relaxed text-tinta/75">En las pantallas de añadir y editar una dirección, <strong>Google Maps no se carga al abrir la página</strong>. Primero ves una tarjeta propia y solo si pulsas «Mostrar mapa» se inserta el contenido de Google, que puede instalar cookies de terceros y recibir la dirección escrita o las coordenadas que quieras ver en el mapa. Puedes ocultar el mapa para retirar ese contenido de la página y guardar la dirección sin mostrarlo nunca.</p>
+                        <p class="mt-4 leading-relaxed text-tinta/75">El botón «Usar mi ubicación» es opcional y pide permiso a tu navegador. Si lo concedes, tu ubicación se usa en tu navegador para centrar el mapa y tratar de rellenar los campos mediante OpenStreetMap; ArteLocal no la almacena ni la envía a su servidor. Si deniegas el permiso, puedes escribir la dirección a mano con normalidad.</p>
                     </section>
 
                     <section id="sin-publicidad" class="scroll-mt-28">
@@ -146,7 +158,7 @@
 
                     <section id="gestion" class="scroll-mt-28">
                         <h2 class="font-titulares text-2xl font-semibold tracking-tight sm:text-3xl">Cómo gestionarlas</h2>
-                        <p class="mt-4 leading-relaxed text-tinta/75">Puedes borrar o bloquear las cookies desde los ajustes de tu navegador. Ten en cuenta que si bloqueas las cookies técnicas, no podrás iniciar sesión ni mantener el carrito, porque la tienda las necesita para reconocerte entre páginas.</p>
+                        <p class="mt-4 leading-relaxed text-tinta/75">Puedes borrar o bloquear las cookies desde los ajustes de tu navegador, incluido el permiso de ubicación. Ten en cuenta que si bloqueas las cookies técnicas, no podrás iniciar sesión ni mantener el carrito, porque la tienda las necesita para reconocerte entre páginas. Bloquear las de terceros puede impedir que Google Maps se muestre, pero no impide guardar tu dirección.</p>
                     </section>
 
                     <section id="actualizaciones" class="scroll-mt-28">

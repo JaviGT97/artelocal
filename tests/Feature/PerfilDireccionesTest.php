@@ -156,4 +156,18 @@ class PerfilDireccionesTest extends TestCase
         $respuesta->assertSessionHasErrors('codigo_postal');
         $this->assertDatabaseCount('direcciones', 0);
     }
+
+    public function test_crear_direccion_muestra_mapa_con_consentimiento_y_ubicacion_opcional(): void
+    {
+        $usuario = User::factory()->create();
+
+        $respuesta = $this->actingAs($usuario)->get('/cuenta/direcciones/crear');
+
+        $respuesta->assertOk();
+        $respuesta->assertSee('Mostrar mapa');
+        $respuesta->assertSee('Usar mi ubicación');
+        $respuesta->assertSee('Google Maps');
+        $respuesta->assertSee('cookies de terceros');
+        $respuesta->assertDontSee('<iframe', false);
+    }
 }

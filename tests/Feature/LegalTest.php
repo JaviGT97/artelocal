@@ -37,4 +37,21 @@ class LegalTest extends TestCase
         $respuesta->assertOk();
         $respuesta->assertSee('Política de cookies');
     }
+
+    public function test_las_paginas_legales_explican_google_maps_y_la_ubicacion_opcional(): void
+    {
+        $cookies = $this->get(route('cookies'));
+        $cookies->assertOk();
+        $cookies->assertSee('Google Maps');
+        $cookies->assertSee('Mostrar mapa');
+        $cookies->assertSee('cookies de terceros');
+        $cookies->assertSee('ArteLocal no la almacena');
+
+        $privacidad = $this->get(route('privacidad'));
+        $privacidad->assertOk();
+        $privacidad->assertSee('Google Maps');
+        $privacidad->assertSee('Usar mi ubicación');
+        $privacidad->assertSee('ArteLocal no la almacena');
+        $privacidad->assertSee('OpenStreetMap');
+    }
 }

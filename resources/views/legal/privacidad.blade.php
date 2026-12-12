@@ -117,8 +117,10 @@
                             <li class="flex gap-3"><span class="mt-1 font-bold text-terracota" aria-hidden="true">✓</span><span><strong>Cuenta:</strong> nombre, correo electrónico y contraseña. La contraseña nunca se guarda en claro: se almacena cifrada con hash.</span></li>
                             <li class="flex gap-3"><span class="mt-1 font-bold text-terracota" aria-hidden="true">✓</span><span><strong>Sesión:</strong> los datos técnicos necesarios para mantener tu sesión iniciada y protegerla.</span></li>
                             <li class="flex gap-3"><span class="mt-1 font-bold text-terracota" aria-hidden="true">✓</span><span><strong>Carrito:</strong> los productos y cantidades que añades, guardados en tu sesión.</span></li>
+                            <li class="flex gap-3"><span class="mt-1 font-bold text-terracota" aria-hidden="true">✓</span><span><strong>Direcciones de entrega:</strong> nombre de quien recibe, calle, número, piso, código postal, localidad, provincia y teléfono que guardes en tu cuenta.</span></li>
                             <li class="flex gap-3"><span class="mt-1 font-bold text-terracota" aria-hidden="true">✓</span><span><strong>Elección de cookies:</strong> si aceptaste o rechazaste el aviso de cookies, para no volver a preguntártelo.</span></li>
-                        </ul>                        <p class="mt-4 leading-relaxed text-tinta/75">No se recogen datos de tarjeta en ningún caso. Cuando el pago se active, lo procesará Stripe en su propia pasarela y ArteLocal no tocará esos datos. Tampoco hay analítica activa: Google Analytics solo se activaría en el futuro con tu consentimiento previo.</p>
+                            <li class="flex gap-3"><span class="mt-1 font-bold text-terracota" aria-hidden="true">✓</span><span><strong>Ubicación opcional:</strong> solo si pulsas «Usar mi ubicación» y concedes el permiso del navegador. ArteLocal no la almacena.</span></li>
+                        </ul>                        <p class="mt-4 leading-relaxed text-tinta/75">No se recogen datos de tarjeta en ningún caso. Cuando el pago se active, lo procesará Stripe en su propia pasarela y ArteLocal no tocará esos datos. Tampoco hay analítica activa: Google Analytics solo se activaría en el futuro con tu consentimiento previo. Google Maps tampoco se carga al abrir una dirección: solo aparece si pulsas «Mostrar mapa».</p>
                     </section>
 
                     <section id="finalidades" class="scroll-mt-28">
@@ -126,6 +128,7 @@
                         <ul class="mt-4 space-y-2.5 leading-relaxed text-tinta/75">
                             <li class="flex gap-3"><span class="mt-1 font-bold text-terracota" aria-hidden="true">✓</span><span>Crear y mantener tu cuenta y permitirte iniciar sesión.</span></li>
                             <li class="flex gap-3"><span class="mt-1 font-bold text-terracota" aria-hidden="true">✓</span><span>Guardar tu carrito durante la navegación.</span></li>
+                            <li class="flex gap-3"><span class="mt-1 font-bold text-terracota" aria-hidden="true">✓</span><span>Guardar tus direcciones de entrega y, solo si lo pides, ayudarte a comprobarlas en un mapa o rellenarlas desde tu ubicación.</span></li>
                             <li class="flex gap-3"><span class="mt-1 font-bold text-terracota" aria-hidden="true">✓</span><span>Proteger la página frente a abusos, por ejemplo limitando los intentos de acceso.</span></li>
                             <li class="flex gap-3"><span class="mt-1 font-bold text-terracota" aria-hidden="true">✓</span><span>Responder a los correos que nos escribas.</span></li>
                         </ul>
@@ -138,12 +141,12 @@
 
                     <section id="conservacion" class="scroll-mt-28">
                         <h2 class="font-titulares text-2xl font-semibold tracking-tight sm:text-3xl">Cuánto tiempo se guardan</h2>
-                        <p class="mt-4 leading-relaxed text-tinta/75">Los datos de la cuenta se conservan mientras la mantengas activa. Los datos de sesión y carrito desaparecen al cerrar sesión o caducar la sesión. Si pides la supresión de tu cuenta, tus datos se eliminarán salvo que una obligación legal exija conservar alguno.</p>
+                        <p class="mt-4 leading-relaxed text-tinta/75">Los datos de la cuenta y las direcciones guardadas se conservan mientras mantengas la cuenta activa o hasta que elimines cada dirección. Los datos de sesión y carrito desaparecen al cerrar sesión o caducar la sesión. La ubicación opcional no se almacena en ArteLocal. Si pides la supresión de tu cuenta, tus datos se eliminarán salvo que una obligación legal exija conservar alguno.</p>
                     </section>
 
                     <section id="encargados" class="scroll-mt-28">
                         <h2 class="font-titulares text-2xl font-semibold tracking-tight sm:text-3xl">Quién más puede tratar tus datos</h2>
-                        <p class="mt-4 leading-relaxed text-tinta/75">Hoy, nadie más que el propio proyecto y su alojamiento técnico. Está previsto que, cuando se active el pago, <strong>Stripe</strong> trate los datos necesarios para cobrar como encargado del tratamiento, y que el proveedor de alojamiento de producción aloje la aplicación y su base de datos. No se venden datos personales ni se ceden para publicidad.</p>
+                        <p class="mt-4 leading-relaxed text-tinta/75">El proyecto y su alojamiento técnico tratan los datos de tu cuenta y tus direcciones. Solo si pulsas «Mostrar mapa», <strong>Google Maps</strong> recibirá desde tu navegador la dirección o las coordenadas que quieras ver y podrá instalar cookies de terceros. Solo si pulsas «Usar mi ubicación» y concedes el permiso, tu navegador enviará las coordenadas a <strong>OpenStreetMap</strong> para tratar de convertirlas en una dirección postal; ArteLocal no almacena esa ubicación. Está previsto que, cuando se active el pago, <strong>Stripe</strong> trate los datos necesarios para cobrar como encargado del tratamiento, y que el proveedor de alojamiento de producción aloje la aplicación y su base de datos. No se venden datos personales ni se ceden para publicidad.</p>
                     </section>
 
                     <section id="derechos" class="scroll-mt-28">

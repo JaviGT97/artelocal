@@ -78,6 +78,11 @@ Route::middleware(['auth', 'administrador'])->prefix('administracion')->name('ad
     Route::patch('/categorias/{categoria}', [CategoriasController::class, 'actualizar'])->name('categorias.actualizar');
     Route::delete('/categorias/{categoria}', [CategoriasController::class, 'eliminar'])->name('categorias.eliminar');
     Route::get('/usuarios', [UsuariosController::class, 'index'])->name('usuarios.index');
+    Route::get('/usuarios/crear', [UsuariosController::class, 'crear'])->name('usuarios.crear');
+    Route::post('/usuarios', [UsuariosController::class, 'guardar'])->name('usuarios.guardar');
+    Route::get('/usuarios/{usuario}/editar', [UsuariosController::class, 'editar'])->name('usuarios.editar');
+    Route::patch('/usuarios/{usuario}', [UsuariosController::class, 'actualizar'])->name('usuarios.actualizar');
+    Route::delete('/usuarios/{usuario}', [UsuariosController::class, 'eliminar'])->name('usuarios.eliminar');
     Route::patch('/usuarios/{usuario}/rol', [UsuariosController::class, 'actualizarRol'])->name('usuarios.rol');
 });
 

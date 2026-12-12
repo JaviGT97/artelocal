@@ -7,6 +7,7 @@ use App\Http\Requests\ProductoArtesanoRequest;
 use App\Models\Categoria;
 use App\Models\Producto;
 use App\Models\Tienda;
+use App\Servicios\RegistroActividadServicio;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -58,7 +59,9 @@ class ProductosController extends Controller
             $datos['imagen'] = 'storage/'.$peticion->file('imagen')->store('productos', 'public');
         }
 
-        $tienda->productos()->create($datos);
+        $producto = $tienda->productos()->create($datos);
+
+        RegistroActividadServicio::registrar('crear', 'producto', $producto->id, RegistroActividadServicio::nombreAutor().' creó el producto '.$producto->nombre.' en su tienda '.$tienda->nombre.'.', ['nombre' => $producto->nombre, 'tienda' => $tienda->nombre, 'precio_centimos' => $producto->precio_centimos, 'existencias' => $producto->existencias, 'activo' => $producto->activo]);
 
         return redirect()->route('mi-tienda.productos.index')
             ->with('mensaje', 'Producto creado correctamente en tu tienda.');
@@ -90,6 +93,8 @@ class ProductosController extends Controller
 
         $productoPropio->update($datos);
 
+        RegistroActividadServicio::registrar('editar', 'producto', $productoPropio->id, RegistroActividadServicio::nombreAutor().' editó el producto '.$productoPropio->nombre.' en su tienda '.$tienda->nombre.'.', ['nombre' => $productoPropio->nombre, 'tienda' => $tienda->nombre, 'precio_centimos' => $productoPropio->precio_centimos, 'existencias' => $productoPropio->existencias, 'activo' => $productoPropio->activo]);
+
         return redirect()->route('mi-tienda.productos.index')
             ->with('mensaje', 'Producto actualizado correctamente.');
     }
@@ -99,6 +104,8 @@ class ProductosController extends Controller
         $productoPropio = $this->productoPropio($peticion->user()->tienda, $producto);
         $productoPropio->update(['activo' => ! $productoPropio->activo]);
 
+        RegistroActividadServicio::registrar($productoPropio->activo ? 'activar' : 'desactivar', 'producto', $productoPropio->id, RegistroActividadServicio::nombreAutor().($productoPropio->activo ? ' activó el producto ' : ' desactivó el producto ').$productoPropio->nombre.' en su tienda.', ['nombre' => $productoPropio->nombre, 'activo' => $productoPropio->activo]);
+
         return back()->with('mensaje', $productoPropio->activo
             ? 'Producto activado: ya se ve en tu tienda y en el catálogo.'
             : 'Producto desactivado: ya no se ve en tu tienda ni en el catálogo.');
@@ -107,8 +114,12 @@ class ProductosController extends Controller
     public function eliminar(Request $peticion, int $producto): RedirectResponse
     {
         $productoPropio = $this->productoPropio($peticion->user()->tienda, $producto);
+        $nombre = $productoPropio->nombre;
+        $identificador = $productoPropio->id;
         $this->borrarFotoSubida($productoPropio);
         $productoPropio->delete();
+
+        RegistroActividadServicio::registrar('eliminar', 'producto', $identificador, RegistroActividadServicio::nombreAutor().' eliminó el producto '.$nombre.' de su tienda.', ['nombre' => $nombre]);
 
         return redirect()->route('mi-tienda.productos.index')
             ->with('mensaje', 'Producto eliminado correctamente.');

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\ProductoAdministracionRequest;
 use App\Models\Categoria;
 use App\Models\Producto;
+use App\Servicios\RegistroActividadServicio;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -57,7 +58,9 @@ class ProductosController extends Controller
             $datos['imagen'] = 'storage/'.$peticion->file('imagen')->store('productos', 'public');
         }
 
-        Producto::create($datos);
+        $producto = Producto::create($datos);
+
+        RegistroActividadServicio::registrar('crear', 'producto', $producto->id, RegistroActividadServicio::nombreAutor().' creó el producto '.$producto->nombre.' en administración.', ['nombre' => $producto->nombre, 'precio_centimos' => $producto->precio_centimos, 'existencias' => $producto->existencias, 'activo' => $producto->activo]);
 
         return redirect()->route('administracion.productos.index')
             ->with('mensaje', 'Producto creado correctamente.');
@@ -83,6 +86,8 @@ class ProductosController extends Controller
 
         $producto->update($datos);
 
+        RegistroActividadServicio::registrar('editar', 'producto', $producto->id, RegistroActividadServicio::nombreAutor().' editó el producto '.$producto->nombre.' en administración.', ['nombre' => $producto->nombre, 'precio_centimos' => $producto->precio_centimos, 'existencias' => $producto->existencias, 'activo' => $producto->activo]);
+
         return redirect()->route('administracion.productos.index')
             ->with('mensaje', 'Producto actualizado correctamente.');
     }
@@ -91,6 +96,8 @@ class ProductosController extends Controller
     {
         $producto->update(['activo' => ! $producto->activo]);
 
+        RegistroActividadServicio::registrar($producto->activo ? 'activar' : 'desactivar', 'producto', $producto->id, RegistroActividadServicio::nombreAutor().($producto->activo ? ' activó el producto ' : ' desactivó el producto ').$producto->nombre.' en administración.', ['nombre' => $producto->nombre, 'activo' => $producto->activo]);
+
         return back()->with('mensaje', $producto->activo
             ? 'Producto activado: ya se ve en el catálogo.'
             : 'Producto desactivado: ya no se ve en el catálogo.');
@@ -98,8 +105,12 @@ class ProductosController extends Controller
 
     public function eliminar(Producto $producto): RedirectResponse
     {
+        $nombre = $producto->nombre;
+        $identificador = $producto->id;
         $this->borrarFotoSubida($producto);
         $producto->delete();
+
+        RegistroActividadServicio::registrar('eliminar', 'producto', $identificador, RegistroActividadServicio::nombreAutor().' eliminó el producto '.$nombre.' en administración.', ['nombre' => $nombre]);
 
         return redirect()->route('administracion.productos.index')
             ->with('mensaje', 'Producto eliminado correctamente.');

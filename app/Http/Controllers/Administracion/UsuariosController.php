@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\RolUsuarioRequest;
 use App\Http\Requests\UsuarioAdministracionRequest;
 use App\Models\User;
+use App\Servicios\RegistroActividadServicio;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -51,6 +52,8 @@ class UsuariosController extends Controller
             'password' => Hash::make($datos['contrasena']),
         ]);
 
+        RegistroActividadServicio::registrar('crear', 'usuario', $usuario->id, RegistroActividadServicio::nombreAutor().' creó el usuario '.$usuario->name.' con rol '.$usuario->rol.'.', ['nombre' => $usuario->name, 'correo' => $usuario->email, 'rol' => $usuario->rol]);
+
         return redirect()->route('administracion.usuarios.index')
             ->with('mensaje', 'Usuario '.$usuario->name.' creado con rol '.$usuario->rol.'.');
     }
@@ -79,7 +82,14 @@ class UsuariosController extends Controller
             $cambios['password'] = Hash::make($datos['contrasena']);
         }
 
+        $rolAnterior = $usuario->rol;
         $usuario->update($cambios);
+
+        if ($rolAnterior !== $usuario->rol) {
+            RegistroActividadServicio::registrar('cambiar_rol', 'usuario', $usuario->id, RegistroActividadServicio::nombreAutor().' cambió el rol de '.$usuario->name.' de '.$rolAnterior.' a '.$usuario->rol.'.', ['nombre' => $usuario->name, 'rol_anterior' => $rolAnterior, 'rol_nuevo' => $usuario->rol]);
+        }
+
+        RegistroActividadServicio::registrar('editar', 'usuario', $usuario->id, RegistroActividadServicio::nombreAutor().' editó el usuario '.$usuario->name.'.', ['nombre' => $usuario->name, 'correo' => $usuario->email, 'rol' => $usuario->rol]);
 
         return redirect()->route('administracion.usuarios.index')
             ->with('mensaje', 'Usuario '.$usuario->name.' actualizado.');
@@ -96,7 +106,11 @@ class UsuariosController extends Controller
         }
 
         $nombre = $usuario->name;
+        $identificador = $usuario->id;
+        $rol = $usuario->rol;
         $usuario->delete();
+
+        RegistroActividadServicio::registrar('eliminar', 'usuario', $identificador, RegistroActividadServicio::nombreAutor().' eliminó el usuario '.$nombre.'.', ['nombre' => $nombre, 'rol' => $rol]);
 
         return redirect()->route('administracion.usuarios.index')
             ->with('mensaje', 'Usuario '.$nombre.' eliminado.');
@@ -111,7 +125,10 @@ class UsuariosController extends Controller
             return back()->with('error', $error);
         }
 
+        $rolAnterior = $usuario->rol;
         $usuario->update(['rol' => $rolNuevo]);
+
+        RegistroActividadServicio::registrar('cambiar_rol', 'usuario', $usuario->id, RegistroActividadServicio::nombreAutor().' cambió el rol de '.$usuario->name.' de '.$rolAnterior.' a '.$rolNuevo.'.', ['nombre' => $usuario->name, 'rol_anterior' => $rolAnterior, 'rol_nuevo' => $rolNuevo]);
 
         return back()->with('mensaje', 'Rol de '.$usuario->name.' actualizado a '.$rolNuevo.'.');
     }

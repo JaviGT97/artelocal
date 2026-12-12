@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\AccesoRequest;
 use App\Http\Requests\RegistroRequest;
 use App\Models\User;
+use App\Servicios\RegistroActividadServicio;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -27,6 +28,15 @@ class AutenticacionController extends Controller
             'password' => Hash::make($peticion->validated('contrasena')),
             'rol' => 'cliente',
         ]);
+
+        RegistroActividadServicio::registrar(
+            'registrar_usuario',
+            'usuario',
+            $usuario->id,
+            $usuario->name.' se registró en ArteLocal como cliente.',
+            ['nombre' => $usuario->name, 'correo' => $usuario->email, 'rol' => $usuario->rol],
+            $usuario
+        );
 
         Auth::login($usuario);
         $peticion->session()->regenerate();

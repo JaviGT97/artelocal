@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Administracion;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CategoriaAdministracionRequest;
 use App\Models\Categoria;
+use App\Servicios\RegistroActividadServicio;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -29,11 +30,13 @@ class CategoriasController extends Controller
     {
         $validados = $peticion->validated();
 
-        Categoria::create([
+        $categoria = Categoria::create([
             'nombre' => $validados['nombre'],
             'slug' => $this->slugUnico($validados['nombre']),
             'descripcion' => $validados['descripcion'] ?? null,
         ]);
+
+        RegistroActividadServicio::registrar('crear', 'categoria', $categoria->id, RegistroActividadServicio::nombreAutor().' creó la categoría '.$categoria->nombre.'.', ['nombre' => $categoria->nombre, 'slug' => $categoria->slug]);
 
         return redirect()->route('administracion.categorias.index')
             ->with('mensaje', 'Categoría creada correctamente.');
@@ -58,6 +61,8 @@ class CategoriasController extends Controller
             'descripcion' => $validados['descripcion'] ?? null,
         ]);
 
+        RegistroActividadServicio::registrar('editar', 'categoria', $categoria->id, RegistroActividadServicio::nombreAutor().' editó la categoría '.$categoria->nombre.'.', ['nombre' => $categoria->nombre, 'slug' => $categoria->slug]);
+
         return redirect()->route('administracion.categorias.index')
             ->with('mensaje', 'Categoría actualizada correctamente.');
     }
@@ -68,7 +73,11 @@ class CategoriasController extends Controller
             return back()->with('error', 'No se puede eliminar «'.$categoria->nombre.'» porque tiene productos. Mueve o elimina antes esos productos.');
         }
 
+        $nombre = $categoria->nombre;
+        $identificador = $categoria->id;
         $categoria->delete();
+
+        RegistroActividadServicio::registrar('eliminar', 'categoria', $identificador, RegistroActividadServicio::nombreAutor().' eliminó la categoría '.$nombre.'.', ['nombre' => $nombre]);
 
         return redirect()->route('administracion.categorias.index')
             ->with('mensaje', 'Categoría eliminada correctamente.');

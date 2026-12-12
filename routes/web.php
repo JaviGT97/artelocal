@@ -27,11 +27,13 @@ Route::get('/producto/{producto}', [ProductoController::class, 'mostrar'])->name
 Route::get('/tiendas', [TiendaController::class, 'index'])->name('tiendas.index');
 Route::get('/tienda/{slug}', [TiendaController::class, 'mostrar'])->name('tienda.mostrar');
 
-Route::get('/carrito', [CarritoController::class, 'index'])->name('carrito.index');
-Route::post('/carrito/anadir/{producto}', [CarritoController::class, 'anadir'])->name('carrito.anadir');
-Route::patch('/carrito/actualizar/{producto}', [CarritoController::class, 'actualizar'])->name('carrito.actualizar');
-Route::post('/carrito/quitar/{producto}', [CarritoController::class, 'quitar'])->name('carrito.quitar');
-Route::post('/carrito/vaciar', [CarritoController::class, 'vaciar'])->name('carrito.vaciar');
+Route::middleware('comprador')->group(function () {
+    Route::get('/carrito', [CarritoController::class, 'index'])->name('carrito.index');
+    Route::post('/carrito/anadir/{producto}', [CarritoController::class, 'anadir'])->name('carrito.anadir');
+    Route::patch('/carrito/actualizar/{producto}', [CarritoController::class, 'actualizar'])->name('carrito.actualizar');
+    Route::post('/carrito/quitar/{producto}', [CarritoController::class, 'quitar'])->name('carrito.quitar');
+    Route::post('/carrito/vaciar', [CarritoController::class, 'vaciar'])->name('carrito.vaciar');
+});
 
 Route::middleware('guest')->group(function () {
     Route::get('/registro', [AutenticacionController::class, 'mostrarRegistro'])->name('registro');

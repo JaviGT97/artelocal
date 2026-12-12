@@ -301,42 +301,52 @@
                         <span class="h-px w-10 bg-terracota" aria-hidden="true"></span>
                     </p>
                     <h2 class="mt-4 font-titulares text-3xl font-bold tracking-tight text-balance sm:text-4xl">Precios claros, sin letra pequeña</h2>
-                    <p class="mt-4 text-lg leading-relaxed text-tinta/70">Empieza gratis y crece cuando tu tienda lo necesite. La comisión baja a medida que subes de plan.</p>
+                    <p class="mt-4 text-lg leading-relaxed text-tinta/70">Empieza gratis y crece cuando tu tienda lo necesite. La comisión baja a medida que subes de plan, el pago anual sale a dos meses gratis y Taller incluye 14 días de prueba sin tarjeta.</p>
                 </div>
                 <div class="mt-14 grid items-stretch gap-6 lg:grid-cols-3 lg:gap-5">
-                    <article class="flex flex-col rounded-3xl border border-arena bg-white p-8 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgb(34_28_21/0.4)]">
+                    <article class="flex h-full flex-col rounded-3xl border border-arena bg-white p-8 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgb(34_28_21/0.4)]">
                         <h3 class="font-titulares text-2xl font-semibold">Semilla</h3>
                         <p class="mt-5"><span class="font-titulares text-5xl font-bold">0 €</span><span class="text-tinta/60"> /mes</span></p>
-                        <p class="mt-3 leading-relaxed text-tinta/70">Para dar el primer paso y probar la venta en línea sin coste fijo.</p>
+                        <p class="mt-2 text-sm font-medium text-tinta/60">Sin coste anual</p>
+                        <p class="mt-3 leading-relaxed text-tinta/70 lg:min-h-12">Para dar el primer paso y probar la venta en línea sin coste fijo.</p>
                         <ul class="mt-7 flex-1 space-y-3 border-t border-arena/80 pt-7 text-tinta/80">
                             <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>Comisión del 5 % por venta</li>
                             <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>Hasta 10 productos</li>
+                            <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>1 usuario</li>
+                            <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>1 GB de almacenamiento</li>
                             <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>Subdominio de ArteLocal</li>
                         </ul>
-                        <a href="#artesanos" class="mt-9 rounded-full border-2 border-terracota px-6 py-3 text-center font-semibold text-terracota transition hover:bg-terracota-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Empezar gratis</a>
+                        <a href="{{ route('registro') }}" class="mt-9 rounded-full border-2 border-terracota px-6 py-3 text-center font-semibold text-terracota transition hover:bg-terracota-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Empezar gratis</a>
                     </article>
-                    <article class="relative flex flex-col rounded-3xl border-2 border-terracota bg-white p-8 shadow-[0_28px_50px_-24px_rgb(140_59_26/0.55)] transition duration-300 hover:-translate-y-1 lg:-translate-y-3 lg:hover:-translate-y-4">
+                    <article class="relative flex h-full flex-col rounded-3xl border-2 border-terracota bg-white p-8 shadow-[0_28px_50px_-24px_rgb(140_59_26/0.55)] transition duration-300 hover:-translate-y-1">
                         <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-terracota px-4 py-1 text-sm font-bold whitespace-nowrap text-white shadow-sm">Recomendado</span>
                         <h3 class="font-titulares text-2xl font-semibold text-terracota-oscuro">Taller</h3>
                         <p class="mt-5"><span class="font-titulares text-5xl font-bold">12 €</span><span class="text-tinta/60"> /mes</span></p>
-                        <p class="mt-3 leading-relaxed text-tinta/70">Para talleres que ya venden y quieren crecer con su propia marca.</p>
+                        <p class="mt-2 text-sm font-medium text-tinta/60">o 120 €/año · dos meses gratis</p>
+                        <p class="mt-3 leading-relaxed text-tinta/70 lg:min-h-12">Para talleres que ya venden y quieren crecer con su propia marca.</p>
                         <ul class="mt-7 flex-1 space-y-3 border-t border-terracota-suave pt-7 text-tinta/80">
                             <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>Comisión del 3 % por venta</li>
                             <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>Hasta 100 productos</li>
-                            <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>Dominio propio e informes básicos</li>
+                            <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>10 GB de almacenamiento</li>
+                            <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>Dominio propio</li>
+                            <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>Informes básicos</li>
                         </ul>
-                        <a href="#artesanos" class="mt-9 rounded-full bg-terracota px-6 py-3 text-center font-semibold text-white shadow-md shadow-terracota/25 transition hover:bg-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Crear mi tienda</a>
+                        <a href="{{ route('registro') }}" class="mt-9 rounded-full bg-terracota px-6 py-3 text-center font-semibold text-white shadow-md shadow-terracota/25 transition hover:bg-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Crear mi tienda</a>
                     </article>
-                    <article class="flex flex-col rounded-3xl border border-arena bg-white p-8 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgb(34_28_21/0.4)]">
+                    <article class="flex h-full flex-col rounded-3xl border border-arena bg-white p-8 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgb(34_28_21/0.4)]">
                         <h3 class="font-titulares text-2xl font-semibold">Cooperativa</h3>
                         <p class="mt-5"><span class="font-titulares text-5xl font-bold">29 €</span><span class="text-tinta/60"> /mes</span></p>
-                        <p class="mt-3 leading-relaxed text-tinta/70">Para equipos y colectivos que venden juntos bajo un mismo techo.</p>
+                        <p class="mt-2 text-sm font-medium text-tinta/60">o 290 €/año · dos meses gratis</p>
+                        <p class="mt-3 leading-relaxed text-tinta/70 lg:min-h-12">Para equipos y colectivos que venden juntos bajo un mismo techo.</p>
                         <ul class="mt-7 flex-1 space-y-3 border-t border-arena/80 pt-7 text-tinta/80">
                             <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>Comisión del 1,5 % por venta</li>
-                            <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>Productos ilimitados y 3 usuarios</li>
+                            <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>Productos ilimitados</li>
+                            <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>3 usuarios</li>
+                            <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>50 GB de almacenamiento</li>
                             <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>Facturas PDF automáticas</li>
+                            <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>Soporte prioritario</li>
                         </ul>
-                        <a href="#artesanos" class="mt-9 rounded-full border-2 border-terracota px-6 py-3 text-center font-semibold text-terracota transition hover:bg-terracota-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Hablar con ArteLocal</a>
+                        <a href="{{ route('registro') }}" class="mt-9 rounded-full border-2 border-terracota px-6 py-3 text-center font-semibold text-terracota transition hover:bg-terracota-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Crear mi cooperativa</a>
                     </article>
                 </div>
             </div>

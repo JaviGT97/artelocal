@@ -10,14 +10,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="flex min-h-screen flex-col bg-white font-texto text-tinta antialiased">
+<body class="flex min-h-screen flex-col overflow-x-clip bg-white font-texto text-tinta antialiased">
     <div id="app"></div>
 
     <header class="sticky top-0 z-40 border-b border-arena/80 bg-white/90 shadow-[0_1px_12px_rgb(34_28_21/0.04)] backdrop-blur">
-        <div class="mx-auto flex max-w-[90rem] items-center justify-between gap-4 px-6 py-3.5 sm:px-8 lg:px-10">
+        <div class="mx-auto flex max-w-[90rem] items-center justify-between gap-4 px-4 py-3.5 sm:px-8 lg:px-10">
             <a href="/" class="flex shrink-0 items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota" aria-label="ArteLocal, ir al inicio">
                 <span class="flex h-10 w-10 items-center justify-center rounded-t-full rounded-b-xl bg-gradient-to-b from-terracota-claro to-terracota font-titulares text-xl font-bold text-white shadow-sm" aria-hidden="true">A</span>
-                <span class="font-titulares text-2xl font-bold tracking-tight">Arte<span class="text-terracota">Local</span></span>
+                <span class="font-titulares text-xl font-bold tracking-tight sm:text-2xl">Arte<span class="text-terracota">Local</span></span>
             </a>
             <nav class="hidden items-center gap-6 text-sm font-medium lg:flex xl:gap-10" aria-label="Navegación principal">
                 <a href="/" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Inicio</a>
@@ -27,24 +27,52 @@
                 <a href="/#planes" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Planes</a>
             </nav>
             <div class="flex items-center gap-2 sm:gap-3">
-                <a href="{{ route('carrito.index') }}" class="inline-flex items-center whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Carrito
+                <a href="{{ route('carrito.index') }}" class="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3 py-2.5 sm:inline-flex text-sm font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Carrito
                     @if (array_sum(session('carrito', [])) > 0)
                         <span class="ml-1.5 inline-flex min-w-6 items-center justify-center rounded-full bg-terracota px-1.5 py-0.5 text-xs font-bold text-white">{{ array_sum(session('carrito', [])) }}</span>
                     @endif
                 </a>
                 @guest
-                    <a href="{{ route('acceso') }}" class="whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Acceder</a>
-                    <a href="{{ route('registro') }}" class="hidden whitespace-nowrap rounded-full border-2 border-oliva bg-white px-4 py-2 text-sm font-semibold text-oliva transition hover:-translate-y-px hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva sm:inline-block sm:px-5">Registrarse</a>
+                    <a href="{{ route('acceso') }}" class="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 sm:inline-flex transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Acceder</a>
+                    <a href="{{ route('registro') }}" class="hidden whitespace-nowrap rounded-full border-2 border-oliva bg-white px-4 py-2 text-sm font-semibold text-oliva transition hover:-translate-y-px hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva sm:inline-flex sm:min-h-11 sm:items-center sm:px-5">Registrarse</a>
                 @endguest
                 @auth
-                    <a href="{{ route('cuenta') }}" class="whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Mi cuenta</a>
+                    <a href="{{ route('cuenta') }}" class="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 sm:inline-flex transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Mi cuenta</a>
                     <form method="POST" action="{{ route('salir') }}">
                         @csrf
-                        <button type="submit" class="whitespace-nowrap rounded-full border-2 border-oliva bg-white px-4 py-2 text-sm font-semibold text-oliva transition hover:-translate-y-px hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva sm:px-5">Salir</button>
+                        <button type="submit" class="hidden min-h-11 items-center whitespace-nowrap rounded-full border-2 border-oliva bg-white px-4 py-2 text-sm sm:inline-flex font-semibold text-oliva transition hover:-translate-y-px hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva sm:px-5">Salir</button>
+                    </form>
+                @endauth
+                <button type="button" data-boton-menu class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-arena bg-white text-tinta transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota lg:hidden" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <nav id="menu-movil" class="hidden border-t border-arena/80 bg-white px-4 py-3 sm:px-8 lg:hidden" aria-label="Navegación móvil">
+            <div class="mx-auto flex max-w-[90rem] flex-col gap-1">
+                <a href="/" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Inicio</a>
+                <a href="/#categorias" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Categorías</a>
+                <a href="{{ route('catalogo.index') }}" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Catálogo</a>
+                <a href="/#artesanos" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Para artesanos</a>
+                <a href="/#planes" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Planes</a>
+                <a href="{{ route('carrito.index') }}" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Carrito
+                    @if (array_sum(session('carrito', [])) > 0)
+                        <span class="ml-2 inline-flex min-w-6 items-center justify-center rounded-full bg-terracota px-1.5 py-0.5 text-xs font-bold text-white">{{ array_sum(session('carrito', [])) }}</span>
+                    @endif
+                </a>
+                @guest
+                    <a href="{{ route('acceso') }}" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Acceder</a>
+                    <a href="{{ route('registro') }}" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Registrarse</a>
+                @endguest
+                @auth
+                    <a href="{{ route('cuenta') }}" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Mi cuenta</a>
+                    <form method="POST" action="{{ route('salir') }}">
+                        @csrf
+                        <button type="submit" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota w-full text-left">Salir</button>
                     </form>
                 @endauth
             </div>
-        </div>
+        </nav>
     </header>
 
     @if (session('mensaje'))
@@ -57,7 +85,7 @@
 
     <main class="flex-1">
         <section class="bg-gradient-to-b from-crema via-crema/70 to-white">
-            <div class="mx-auto max-w-[90rem] px-6 pt-14 pb-24 sm:px-8 lg:px-10 lg:pt-20">
+            <div class="mx-auto max-w-[90rem] px-4 pt-14 pb-24 sm:px-8 lg:px-10 lg:pt-20">
                 <p class="flex items-center gap-3 text-sm font-bold tracking-widest text-terracota uppercase">
                     <span class="h-px w-10 bg-terracota" aria-hidden="true"></span>
                     Carrito
@@ -79,11 +107,11 @@
                         <a href="{{ route('catalogo.index') }}" class="mt-7 inline-block rounded-full bg-terracota px-6 py-3 font-semibold text-white shadow-md shadow-terracota/25 transition hover:-translate-y-0.5 hover:bg-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Ver el catálogo</a>
                     </div>
                 @else
-                    <div class="mt-10 grid items-start gap-8 lg:grid-cols-[1fr_22rem]">
+                    <div class="mt-8 grid items-start gap-8 sm:mt-10 lg:grid-cols-[1fr_22rem] xl:grid-cols-[1fr_24rem]">
                         <div class="space-y-4">
                             @foreach ($lineas as $linea)
                                 <article class="flex flex-col gap-5 rounded-3xl border border-arena bg-white p-5 shadow-sm sm:flex-row sm:items-center">
-                                    <a href="{{ route('producto.mostrar', $linea['producto']) }}" class="patron-puntos-suave relative block aspect-[4/3] w-full shrink-0 overflow-hidden rounded-2xl bg-gradient-to-b from-crema to-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:w-36" aria-label="Ver la ficha de {{ $linea['producto']->nombre }}">
+                                    <a href="{{ route('producto.mostrar', $linea['producto']) }}" class="patron-puntos-suave relative block aspect-[4/3] w-full shrink-0 overflow-hidden rounded-2xl bg-gradient-to-b from-crema to-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota min-[560px]:w-32 lg:w-36" aria-label="Ver la ficha de {{ $linea['producto']->nombre }}">
                                         @if ($linea['producto']->imagen)
                                             <img src="{{ asset($linea['producto']->imagen) }}" alt="{{ $linea['producto']->nombre }}" loading="lazy" class="absolute inset-0 h-full w-full object-cover">
                                         @else
@@ -102,9 +130,9 @@
                                                 @method('PATCH')
                                                 <div>
                                                     <label for="cantidad-{{ $linea['producto']->id }}" class="text-sm font-semibold">Cantidad</label>
-                                                    <input id="cantidad-{{ $linea['producto']->id }}" name="cantidad" type="number" min="0" max="{{ $linea['producto']->existencias }}" value="{{ $linea['cantidad'] }}" class="mt-1.5 block w-24 rounded-full border border-arena bg-white px-4 py-2.5 font-semibold focus:border-terracota focus:outline-2 focus:outline-offset-2 focus:outline-terracota">
+                                                    <input id="cantidad-{{ $linea['producto']->id }}" name="cantidad" type="number" min="0" max="{{ $linea['producto']->existencias }}" value="{{ $linea['cantidad'] }}" class="mt-1.5 block min-h-11 w-24 rounded-full border border-arena bg-white px-4 py-2.5 text-base font-semibold sm:text-sm focus:border-terracota focus:outline-2 focus:outline-offset-2 focus:outline-terracota">
                                                 </div>
-                                                <button type="submit" class="whitespace-nowrap rounded-full border-2 border-oliva bg-white px-4 py-2 text-sm font-semibold text-oliva transition hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva">Actualizar</button>
+                                                <button type="submit" class="hidden min-h-11 items-center whitespace-nowrap rounded-full border-2 border-oliva bg-white px-4 py-2 text-sm sm:inline-flex font-semibold text-oliva transition hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva">Actualizar</button>
                                             </form>
                                             <form method="POST" action="{{ route('carrito.quitar', $linea['producto']) }}">
                                                 @csrf
@@ -115,7 +143,7 @@
                                             <p class="mt-2 font-medium text-terracota-oscuro" role="alert">{{ $message }}</p>
                                         @enderror
                                     </div>
-                                    <p class="shrink-0 font-titulares text-2xl font-bold">{{ $linea['subtotalFormateado'] }}</p>
+                                    <p class="shrink-0 font-titulares text-2xl font-bold max-[559px]:text-right">{{ $linea['subtotalFormateado'] }}</p>
                                 </article>
                             @endforeach
 
@@ -125,7 +153,7 @@
                             </form>
                         </div>
 
-                        <aside class="rounded-3xl border border-arena bg-white p-7 shadow-sm" aria-labelledby="resumen">
+                        <aside class="rounded-3xl border border-arena bg-white p-5 shadow-sm sm:p-7 lg:sticky lg:top-24" aria-labelledby="resumen">
                             <h2 id="resumen" class="font-titulares text-2xl font-semibold">Resumen</h2>
                             <dl class="mt-6 space-y-3">
                                 @foreach ($lineas as $linea)
@@ -152,7 +180,7 @@
 
 
     <footer class="bg-tinta text-white">
-        <div class="mx-auto grid max-w-[90rem] gap-10 px-6 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-14 lg:px-10">
+        <div class="mx-auto grid max-w-[90rem] gap-10 px-4 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-14 lg:px-10">
             <div>
                 <a href="/" class="inline-flex items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave" aria-label="ArteLocal, ir al inicio">
                     <span class="flex h-10 w-10 items-center justify-center rounded-t-full rounded-b-xl bg-terracota font-titulares text-xl font-bold text-white" aria-hidden="true">A</span>
@@ -164,38 +192,38 @@
             <nav aria-label="Secciones de ArteLocal">
                 <p class="font-titulares text-lg font-semibold">Explora</p>
                 <ul class="mt-5 space-y-3 text-white/75">
-                    <li><a href="/" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Inicio</a></li>
-                    <li><a href="/#categorias" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Categorías</a></li>
-                    <li><a href="{{ route('catalogo.index') }}" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Catálogo</a></li>
-                    <li><a href="/#artesanos" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Para artesanos</a></li>
-                    <li><a href="/#planes" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Planes</a></li>
+                    <li><a href="/" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Inicio</a></li>
+                    <li><a href="/#categorias" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Categorías</a></li>
+                    <li><a href="{{ route('catalogo.index') }}" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Catálogo</a></li>
+                    <li><a href="/#artesanos" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Para artesanos</a></li>
+                    <li><a href="/#planes" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Planes</a></li>
                 </ul>
             </nav>
             <nav aria-label="Tu cuenta en ArteLocal">
                 <p class="font-titulares text-lg font-semibold">Tu cuenta</p>
                 <ul class="mt-5 space-y-3 text-white/75">
                     @guest
-                        <li><a href="{{ route('acceso') }}" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Acceder</a></li>
-                        <li><a href="{{ route('registro') }}" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Registrarse</a></li>
+                        <li><a href="{{ route('acceso') }}" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Acceder</a></li>
+                        <li><a href="{{ route('registro') }}" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Registrarse</a></li>
                     @endguest
                     @auth
-                        <li><a href="{{ route('cuenta') }}" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Mi cuenta</a></li>
+                        <li><a href="{{ route('cuenta') }}" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Mi cuenta</a></li>
                     @endauth
-                    <li><a href="{{ route('carrito.index') }}" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Carrito</a></li>
+                    <li><a href="{{ route('carrito.index') }}" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Carrito</a></li>
                 </ul>
             </nav>
             <nav aria-label="Información legal">
                 <p class="font-titulares text-lg font-semibold">Legal</p>
                 <ul class="mt-5 space-y-3 text-white/75">
-                    <li><a href="#" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Aviso legal</a></li>
-                    <li><a href="#" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Privacidad</a></li>
-                    <li><a href="#" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Términos</a></li>
-                    <li><a href="#" class="rounded-md transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Cookies</a></li>
+                    <li><a href="#" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Aviso legal</a></li>
+                    <li><a href="#" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Privacidad</a></li>
+                    <li><a href="#" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Términos</a></li>
+                    <li><a href="#" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Cookies</a></li>
                 </ul>
             </nav>
         </div>
         <div class="border-t border-white/15">
-            <div class="mx-auto max-w-[90rem] px-6 py-6 text-sm text-white/60 sm:px-8 lg:px-10">
+            <div class="mx-auto max-w-[90rem] px-4 py-6 text-sm text-white/60 sm:px-8 lg:px-10">
                 <p>© 2026 ArteLocal · Proyecto intermodular del Grado Superior de Desarrollo de Aplicaciones Web, en construcción paso a paso.</p>
             </div>
         </div>

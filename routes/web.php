@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\Administracion\CategoriasController;
+use App\Http\Controllers\Administracion\PanelController;
+use App\Http\Controllers\Administracion\ProductosController;
+use App\Http\Controllers\Administracion\UsuariosController;
 use App\Http\Controllers\AutenticacionController;
 use App\Http\Controllers\CarritoController;
 use App\Http\Controllers\CatalogoController;
@@ -49,3 +53,22 @@ Route::get('/aviso-legal', [LegalController::class, 'avisoLegal'])->name('aviso-
 Route::get('/privacidad', [LegalController::class, 'privacidad'])->name('privacidad');
 Route::get('/terminos', [LegalController::class, 'terminos'])->name('terminos');
 Route::get('/cookies', [LegalController::class, 'cookies'])->name('cookies');
+
+Route::middleware(['auth', 'administrador'])->prefix('administracion')->name('administracion.')->group(function () {
+    Route::get('/', [PanelController::class, 'index'])->name('resumen');
+    Route::get('/productos', [ProductosController::class, 'index'])->name('productos.index');
+    Route::get('/productos/crear', [ProductosController::class, 'crear'])->name('productos.crear');
+    Route::post('/productos', [ProductosController::class, 'guardar'])->name('productos.guardar');
+    Route::get('/productos/{producto}/editar', [ProductosController::class, 'editar'])->name('productos.editar');
+    Route::patch('/productos/{producto}', [ProductosController::class, 'actualizar'])->name('productos.actualizar');
+    Route::post('/productos/{producto}/alternar', [ProductosController::class, 'alternar'])->name('productos.alternar');
+    Route::delete('/productos/{producto}', [ProductosController::class, 'eliminar'])->name('productos.eliminar');
+    Route::get('/categorias', [CategoriasController::class, 'index'])->name('categorias.index');
+    Route::get('/categorias/crear', [CategoriasController::class, 'crear'])->name('categorias.crear');
+    Route::post('/categorias', [CategoriasController::class, 'guardar'])->name('categorias.guardar');
+    Route::get('/categorias/{categoria}/editar', [CategoriasController::class, 'editar'])->name('categorias.editar');
+    Route::patch('/categorias/{categoria}', [CategoriasController::class, 'actualizar'])->name('categorias.actualizar');
+    Route::delete('/categorias/{categoria}', [CategoriasController::class, 'eliminar'])->name('categorias.eliminar');
+    Route::get('/usuarios', [UsuariosController::class, 'index'])->name('usuarios.index');
+    Route::patch('/usuarios/{usuario}/rol', [UsuariosController::class, 'actualizarRol'])->name('usuarios.rol');
+});

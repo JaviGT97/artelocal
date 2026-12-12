@@ -19,6 +19,7 @@ class Tienda extends Model
         'descripcion',
         'localidad',
         'plan',
+        'plan_actualizado_en',
         'activa',
     ];
 
@@ -26,6 +27,16 @@ class Tienda extends Model
     {
         return [
             'activa' => 'boolean',
+            'plan_actualizado_en' => 'datetime',
+        ];
+    }
+
+    public static function planes(): array
+    {
+        return [
+            'semilla' => ['nombre' => 'Semilla', 'precio' => 0, 'limite' => 10, 'descripcion' => 'Para dar el primer paso y probar la venta en línea sin coste fijo.'],
+            'taller' => ['nombre' => 'Taller', 'precio' => 12, 'limite' => 100, 'descripcion' => 'Para talleres que ya venden y quieren crecer con su propia marca.'],
+            'cooperativa' => ['nombre' => 'Cooperativa', 'precio' => 29, 'limite' => null, 'descripcion' => 'Para equipos y colectivos que venden juntos bajo un mismo techo.'],
         ];
     }
 
@@ -41,11 +52,7 @@ class Tienda extends Model
 
     public function limiteProductos(): ?int
     {
-        return match ($this->plan) {
-            'taller' => 100,
-            'cooperativa' => null,
-            default => 10,
-        };
+        return self::planes()[$this->plan]['limite'] ?? 10;
     }
 
     public function puedeAnadirProducto(): bool

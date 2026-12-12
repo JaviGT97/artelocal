@@ -21,10 +21,15 @@
             </a>
             <nav class="hidden items-center gap-6 text-sm font-medium lg:flex xl:gap-10" aria-label="Navegación principal">
                 <a href="#inicio" aria-current="page" class="enlace-nav enlace-nav-activo whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Inicio</a>
-                <a href="#categorias" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Categorías</a>
+                @guest
+                    <a href="#categorias" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Categorías</a>
+                @endguest
                 <a href="{{ route('catalogo.index') }}" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Catálogo</a>
-                <a href="#artesanos" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Para artesanos</a>
-                <a href="#planes" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Planes</a>
+                <a href="{{ route(\'tiendas.index\') }}" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Tiendas</a>
+                @guest
+                    <a href="#artesanos" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Para artesanos</a>
+                    <a href="#planes" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Planes</a>
+                @endguest
             </nav>
             <div class="flex items-center gap-2 sm:gap-3">
                 <a href="{{ route('carrito.index') }}" class="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3 py-2.5 sm:inline-flex text-sm font-semibold text-tinta/80 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Carrito
@@ -57,10 +62,15 @@
         <nav id="menu-movil" class="hidden border-t border-arena/80 bg-white/95 px-4 py-4 shadow-lg shadow-terracota/10 backdrop-blur-xl sm:px-8 lg:hidden" aria-label="Navegación móvil">
             <div class="mx-auto flex max-w-[90rem] flex-col gap-1">
                 <a href="/" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Inicio</a>
-                <a href="#categorias" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Categorías</a>
+                @guest
+                    <a href="#categorias" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Categorías</a>
+                @endguest
                 <a href="{{ route('catalogo.index') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Catálogo</a>
-                <a href="#artesanos" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Para artesanos</a>
-                <a href="#planes" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Planes</a>
+                <a href="{{ route(\'tiendas.index\') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Tiendas</a>
+                @guest
+                    <a href="#artesanos" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Para artesanos</a>
+                    <a href="#planes" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Planes</a>
+                @endguest
                 <a href="{{ route('carrito.index') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Carrito
                     @if (array_sum(session('carrito', [])) > 0)
                         <span class="ml-2 inline-flex min-w-6 items-center justify-center rounded-full bg-gradient-to-br from-terracota-claro to-terracota px-1.5 py-0.5 text-xs font-bold text-white shadow-sm ring-2 ring-white">{{ array_sum(session('carrito', [])) }}</span>
@@ -96,6 +106,7 @@
     @endif
 
     <main id="inicio" class="flex-1">
+        @guest
         <section class="relative overflow-hidden bg-gradient-to-b from-crema via-crema/70 to-white">
             <div class="patron-puntos absolute inset-y-0 right-0 hidden w-2/5 opacity-70 lg:block" aria-hidden="true"></div>
             <div class="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-oliva-suave/60 blur-3xl" aria-hidden="true"></div>
@@ -302,6 +313,47 @@
             </div>
         </section>
 
+        @if ($tiendasDestacadas->isNotEmpty())
+            <section id="tiendas" class="scroll-mt-24 border-t border-arena/80 bg-white" aria-labelledby="titulo-tiendas-destacadas">
+                <div class="mx-auto max-w-[90rem] px-4 py-14 sm:px-8 sm:py-20 lg:px-10">
+                    <div class="flex flex-wrap items-end justify-between gap-4">
+                        <div class="max-w-2xl">
+                            <p class="flex items-center gap-3 text-sm font-bold tracking-widest text-terracota uppercase">
+                                <span class="h-px w-10 bg-terracota" aria-hidden="true"></span>
+                                Tiendas artesanas
+                            </p>
+                            <h2 id="titulo-tiendas-destacadas" class="mt-4 font-titulares text-4xl font-bold tracking-tight text-balance sm:text-5xl">Talleres con nombre propio</h2>
+                            <p class="mt-4 text-lg leading-relaxed text-tinta/70">Detrás de cada pieza hay una persona y un taller. Conócelos y entra en su escaparate.</p>
+                        </div>
+                        <a href="{{ route('tiendas.index') }}" class="inline-flex min-h-11 items-center rounded-full border-2 border-terracota px-6 py-2.5 font-semibold text-terracota transition hover:bg-terracota hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Ver todas las tiendas</a>
+                    </div>
+                    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                        @foreach ($tiendasDestacadas as $tienda)
+                            <article data-revelar class="group flex flex-col tarjeta-moderna rounded-3xl border border-arena bg-gradient-to-b from-crema/70 to-white p-6 transition duration-300 hover:-translate-y-1.5 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)] sm:p-7">
+                                <div class="flex items-center gap-4">
+                                    <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-t-full rounded-b-2xl bg-gradient-to-b from-oliva to-oliva-oscuro font-titulares text-2xl font-bold text-white shadow-md shadow-oliva/25 transition duration-300 group-hover:-rotate-3 group-hover:scale-105" aria-hidden="true">{{ mb_strtoupper(mb_substr($tienda->nombre, 0, 1)) }}</span>
+                                    <div class="min-w-0">
+                                        <h3 class="truncate font-titulares text-2xl leading-tight font-semibold">{{ $tienda->nombre }}</h3>
+                                        @if ($tienda->localidad)
+                                            <p class="mt-0.5 font-medium text-tinta/60">{{ $tienda->localidad }}</p>
+                                        @endif
+                                    </div>
+                                </div>
+                                @if ($tienda->descripcion)
+                                    <p class="mt-4 line-clamp-3 leading-relaxed text-tinta/70">{{ $tienda->descripcion }}</p>
+                                @endif
+                                <p class="mt-4 text-sm font-semibold text-tinta/60">{{ $tienda->productos_activos }} {{ $tienda->productos_activos === 1 ? 'producto activo' : 'productos activos' }}</p>
+                                <div class="flex-1"></div>
+                                <a href="{{ route('tienda.mostrar', $tienda->slug) }}" class="mt-6 inline-flex min-h-11 items-center gap-2 self-start rounded-full border-2 border-terracota px-6 py-2.5 font-semibold text-terracota transition hover:bg-terracota hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Visitar tienda
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                </a>
+                            </article>
+                        @endforeach
+                    </div>
+                </div>
+            </section>
+        @endif
+
         <section id="artesanos" class="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-oliva to-oliva-oscuro text-white">
             <div class="absolute -top-20 right-0 h-72 w-72 rounded-full bg-white/5" aria-hidden="true"></div>
             <div class="absolute -bottom-28 -left-16 h-72 w-72 rounded-full border-[24px] border-white/5" aria-hidden="true"></div>
@@ -395,6 +447,155 @@
                 </div>
             </div>
         </section>
+        @endguest
+
+        @auth
+            <section class="relative overflow-hidden bg-gradient-to-b from-crema via-crema/70 to-white">
+                <div class="relative mx-auto max-w-[90rem] px-4 pt-12 pb-14 sm:px-8 lg:px-10">
+                    <p class="flex items-center gap-3 text-sm font-bold tracking-widest text-terracota uppercase">
+                        <span class="h-px w-10 bg-terracota" aria-hidden="true"></span>
+                        Tu ArteLocal
+                    </p>
+                    <h1 class="mt-4 font-titulares text-4xl font-bold tracking-tight text-balance sm:text-5xl">Hola, {{ auth()->user()->name }}</h1>
+                    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-tinta/70">Qué bueno verte por aquí. Esto es lo tuyo, sin rodeos: tus accesos, las tiendas y las piezas más recientes.</p>
+
+                    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                        <a href="{{ route('catalogo.index') }}" class="group tarjeta-moderna flex flex-col rounded-3xl border border-arena bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">
+                            <h2 class="font-titulares text-xl font-semibold">Catálogo</h2>
+                            <p class="mt-2 flex-1 leading-relaxed text-tinta/70">Todas las piezas de los talleres, con buscador y categorías.</p>
+                            <span class="mt-4 font-semibold text-terracota">Ver productos →</span>
+                        </a>
+                        <a href="{{ route('tiendas.index') }}" class="group tarjeta-moderna flex flex-col rounded-3xl border border-arena bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">
+                            <h2 class="font-titulares text-xl font-semibold">Tiendas</h2>
+                            <p class="mt-2 flex-1 leading-relaxed text-tinta/70">Conoce los talleres y entra en su escaparate.</p>
+                            <span class="mt-4 font-semibold text-terracota">Ver tiendas →</span>
+                        </a>
+                        <a href="{{ route('carrito.index') }}" class="group tarjeta-moderna flex flex-col rounded-3xl border border-arena bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">
+                            <h2 class="font-titulares text-xl font-semibold">Tu carrito</h2>
+                            <p class="mt-2 flex-1 leading-relaxed text-tinta/70">
+                                @if (array_sum(session('carrito', [])) > 0)
+                                    Tienes {{ array_sum(session('carrito', [])) }} {{ array_sum(session('carrito', [])) === 1 ? 'pieza' : 'piezas' }} esperando.
+                                @else
+                                    Todavía está vacío. Las piezas te esperan en el catálogo.
+                                @endif
+                            </p>
+                            <span class="mt-4 font-semibold text-terracota">Ver carrito →</span>
+                        </a>
+                        <a href="{{ route('cuenta') }}" class="group tarjeta-moderna flex flex-col rounded-3xl border border-arena bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">
+                            <h2 class="font-titulares text-xl font-semibold">Mi cuenta</h2>
+                            <p class="mt-2 flex-1 leading-relaxed text-tinta/70">Tu perfil y tus direcciones de envío.</p>
+                            <span class="mt-4 font-semibold text-terracota">Gestionar cuenta →</span>
+                        </a>
+                    </div>
+
+                    @if ($miTienda)
+                        <div class="mt-5 grid gap-5 lg:grid-cols-2">
+                            <section class="rounded-3xl border border-oliva/30 bg-oliva-suave/50 p-6 sm:p-7" aria-labelledby="titulo-mi-tienda">
+                                <h2 id="titulo-mi-tienda" class="font-titulares text-2xl font-semibold">{{ $miTienda->nombre }}</h2>
+                                <p class="mt-2 leading-relaxed text-tinta/75">
+                                    Plan {{ $miTienda->plan_formateado }} ·
+                                    @if ($miTienda->limiteProductos() === null)
+                                        {{ $miTienda->productos()->count() }} productos, sin límite.
+                                    @else
+                                        {{ $miTienda->productos()->count() }} de {{ $miTienda->limiteProductos() }} productos de tu plan.
+                                    @endif
+                                </p>
+                                <div class="mt-5 flex flex-wrap gap-3">
+                                    <a href="{{ route('mi-tienda.resumen') }}" class="inline-flex min-h-11 items-center boton-principal rounded-full px-6 py-2.5 font-semibold text-white shadow-md shadow-terracota/25 transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Gestionar mi tienda</a>
+                                    <a href="{{ route('tienda.mostrar', $miTienda->slug) }}" class="inline-flex min-h-11 items-center rounded-full border-2 border-oliva bg-white px-6 py-2.5 font-semibold text-oliva transition hover:bg-oliva hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva">Ver mi página pública</a>
+                                    <a href="{{ route('mi-tienda.plan.index') }}" class="inline-flex min-h-11 items-center rounded-full px-4 py-2.5 font-semibold text-terracota underline underline-offset-4 transition hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Cambiar de plan</a>
+                                </div>
+                            </section>
+                            <section class="rounded-3xl border border-arena bg-white p-6 sm:p-7" aria-labelledby="titulo-direcciones">
+                                <h2 id="titulo-direcciones" class="font-titulares text-2xl font-semibold">Tus direcciones</h2>
+                                <p class="mt-2 leading-relaxed text-tinta/75">Ten tu dirección de envío lista para cuando llegue el pago en línea.</p>
+                                <a href="{{ route('cuenta.direcciones.index') }}" class="mt-5 inline-flex min-h-11 items-center rounded-full border-2 border-terracota px-6 py-2.5 font-semibold text-terracota transition hover:bg-terracota hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Ver mis direcciones</a>
+                            </section>
+                        </div>
+                    @elseif (auth()->user()->esArtesano())
+                        <section class="mt-5 rounded-3xl border border-oliva/30 bg-oliva-suave/50 p-6 sm:p-7" aria-labelledby="titulo-crear-tienda">
+                            <h2 id="titulo-crear-tienda" class="font-titulares text-2xl font-semibold">Tu tienda aún no existe</h2>
+                            <p class="mt-2 max-w-2xl leading-relaxed text-tinta/75">Crea tu escaparate en un minuto y empieza con el plan Semilla, gratis.</p>
+                            <a href="{{ route('mi-tienda.crear') }}" class="mt-5 inline-flex min-h-11 items-center boton-principal rounded-full px-6 py-2.5 font-semibold text-white shadow-md shadow-terracota/25 transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Crear mi tienda</a>
+                        </section>
+                    @else
+                        <section class="mt-5 rounded-3xl border border-arena bg-white p-6 sm:p-7" aria-labelledby="titulo-direcciones">
+                            <h2 id="titulo-direcciones" class="font-titulares text-2xl font-semibold">Tus direcciones</h2>
+                            <p class="mt-2 max-w-2xl leading-relaxed text-tinta/75">Ten tu dirección de envío lista para cuando llegue el pago en línea.</p>
+                            <a href="{{ route('cuenta.direcciones.index') }}" class="mt-5 inline-flex min-h-11 items-center rounded-full border-2 border-terracota px-6 py-2.5 font-semibold text-terracota transition hover:bg-terracota hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Ver mis direcciones</a>
+                        </section>
+                    @endif
+
+                    @if (auth()->user()->esAdministrador())
+                        <section class="mt-5 rounded-3xl border border-terracota/30 bg-terracota-suave/40 p-6 sm:p-7" aria-labelledby="titulo-administracion">
+                            <h2 id="titulo-administracion" class="font-titulares text-2xl font-semibold">Administración</h2>
+                            <p class="mt-2 leading-relaxed text-tinta/75">{{ $totalTiendas }} tiendas · {{ $totalProductos }} productos · {{ $totalUsuarios }} usuarios registrados.</p>
+                            <a href="{{ route('administracion.resumen') }}" class="mt-5 inline-flex min-h-11 items-center boton-principal rounded-full px-6 py-2.5 font-semibold text-white shadow-md shadow-terracota/25 transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Abrir el panel</a>
+                        </section>
+                    @endif
+                </div>
+            </section>
+
+            @if ($tiendasDestacadas->isNotEmpty())
+                <section class="bg-white" aria-labelledby="titulo-tiendas-autenticado">
+                    <div class="mx-auto max-w-[90rem] px-4 py-12 sm:px-8 lg:px-10">
+                        <div class="flex flex-wrap items-end justify-between gap-4">
+                            <h2 id="titulo-tiendas-autenticado" class="font-titulares text-3xl font-bold tracking-tight sm:text-4xl">Tiendas de la casa</h2>
+                            <a href="{{ route('tiendas.index') }}" class="font-semibold text-terracota underline underline-offset-4 transition hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Ver todas las tiendas</a>
+                        </div>
+                        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                            @foreach ($tiendasDestacadas->take(3) as $tienda)
+                                <article class="group flex flex-col tarjeta-moderna rounded-3xl border border-arena bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)]">
+                                    <div class="flex items-center gap-4">
+                                        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-t-full rounded-b-2xl bg-gradient-to-b from-oliva to-oliva-oscuro font-titulares text-xl font-bold text-white" aria-hidden="true">{{ mb_strtoupper(mb_substr($tienda->nombre, 0, 1)) }}</span>
+                                        <div class="min-w-0">
+                                            <h3 class="truncate font-titulares text-xl leading-tight font-semibold">{{ $tienda->nombre }}</h3>
+                                            @if ($tienda->localidad)
+                                                <p class="text-sm font-medium text-tinta/60">{{ $tienda->localidad }}</p>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <p class="mt-4 text-sm font-semibold text-tinta/60">{{ $tienda->productos_activos }} {{ $tienda->productos_activos === 1 ? 'producto activo' : 'productos activos' }}</p>
+                                    <div class="flex-1"></div>
+                                    <a href="{{ route('tienda.mostrar', $tienda->slug) }}" class="mt-5 inline-flex min-h-11 items-center gap-2 self-start rounded-full border-2 border-terracota px-5 py-2 font-semibold text-terracota transition hover:bg-terracota hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Visitar tienda →</a>
+                                </article>
+                            @endforeach
+                        </div>
+                    </div>
+                </section>
+            @endif
+
+            @if ($productosDestacados->isNotEmpty())
+                <section class="bg-gradient-to-b from-white to-crema/70" aria-labelledby="titulo-recientes">
+                    <div class="mx-auto max-w-[90rem] px-4 py-12 pb-16 sm:px-8 lg:px-10">
+                        <div class="flex flex-wrap items-end justify-between gap-4">
+                            <h2 id="titulo-recientes" class="font-titulares text-3xl font-bold tracking-tight sm:text-4xl">Piezas recientes</h2>
+                            <a href="{{ route('catalogo.index') }}" class="font-semibold text-terracota underline underline-offset-4 transition hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Ver todo el catálogo</a>
+                        </div>
+                        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                            @foreach ($productosDestacados as $producto)
+                                <article class="group flex flex-col tarjeta-moderna overflow-hidden rounded-3xl border border-arena bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)]">
+                                    <a href="{{ route('producto.mostrar', $producto) }}" class="patron-puntos-suave relative block aspect-[4/3] overflow-hidden bg-gradient-to-b from-crema to-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota" aria-label="Ver la ficha de {{ $producto->nombre }}">
+                                        @if ($producto->imagen)
+                                            <img src="{{ asset($producto->imagen) }}" alt="{{ $producto->nombre }}" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-500 ease-out group-hover:scale-110">
+                                        @else
+                                            <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true"><span class="flex h-20 w-20 items-center justify-center rounded-t-full rounded-b-3xl bg-terracota font-titulares text-4xl font-bold text-white">A</span></span>
+                                        @endif
+                                    </a>
+                                    <div class="flex flex-1 flex-col p-5">
+                                        <h3 class="font-titulares text-lg leading-snug font-semibold"><a href="{{ route('producto.mostrar', $producto) }}" class="rounded-md transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">{{ $producto->nombre }}</a></h3>
+                                        @if ($producto->tienda)
+                                            <a href="{{ route('tienda.mostrar', $producto->tienda->slug) }}" class="mt-2 inline-flex max-w-full items-center gap-2 self-start rounded-full bg-oliva-suave px-3 py-1 text-sm font-semibold text-oliva-oscuro ring-1 ring-oliva/25 transition hover:bg-oliva hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva"><span class="truncate">{{ $producto->tienda->nombre }}</span></a>
+                                        @endif
+                                        <p class="mt-auto pt-4 font-titulares text-xl font-bold text-terracota-oscuro">{{ $producto->precio_formateado }}</p>
+                                    </div>
+                                </article>
+                            @endforeach
+                        </div>
+                    </div>
+                </section>
+            @endif
+        @endauth
     </main>
 
     <footer class="bg-gradient-to-b from-tinta to-[#171310] text-white">
@@ -411,10 +612,17 @@
                 <p class="font-titulares text-lg font-semibold">Explora</p>
                 <ul class="mt-5 space-y-3 text-white/75">
                     <li><a href="#inicio" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Inicio</a></li>
-                    <li><a href="#categorias" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Categorías</a></li>
+                    @guest
+                        <li><a href="#categorias" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Categorías</a></li>
+                    @endguest
                     <li><a href="{{ route('catalogo.index') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Catálogo</a></li>
-                    <li><a href="#artesanos" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Para artesanos</a></li>
-                    <li><a href="#planes" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Planes</a></li>
+                    <li><a href="{{ route('tiendas.index') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Tiendas</a></li>
+                    @guest
+                        <li><a href="#artesanos" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Para artesanos</a></li>
+                    @endguest
+                    @guest
+                        <li><a href="#planes" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Planes</a></li>
+                    @endguest
                 </ul>
             </nav>
             <nav aria-label="Tu cuenta en ArteLocal">

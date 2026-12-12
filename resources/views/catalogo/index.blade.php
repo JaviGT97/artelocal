@@ -93,12 +93,40 @@
                 </p>
                 <h1 class="mt-4 font-titulares text-4xl font-bold tracking-tight text-balance sm:text-5xl">{{ $categoriaActiva?->nombre ?? 'Piezas con historia, cerca de casa' }}</h1>
                 <p class="mt-4 max-w-2xl text-lg leading-relaxed text-tinta/70">{{ $categoriaActiva?->descripcion ?? 'Productos de pequeños talleres andaluces, hechos a mano y vendidos sin intermediarios abusivos. Elige un oficio o mira la tienda entera.' }}</p>
-                <p class="mt-3 text-sm font-medium text-tinta/60">{{ $productos->count() }} {{ $productos->count() === 1 ? 'producto' : 'productos' }}{{ $categoriaActiva !== null ? ' en esta categoría' : ' en la tienda' }}</p>
+                <p class="mt-3 text-base font-medium text-tinta/65" aria-live="polite">
+                    {{ $productos->count() }} {{ $productos->count() === 1 ? 'producto encontrado' : 'productos encontrados' }}@if ($buscar !== '') para «{{ $buscar }}»@endif{{ $categoriaActiva !== null ? ' en '.$categoriaActiva->nombre : ' en la tienda' }}
+                </p>
+
+                <form method="GET" action="{{ route('catalogo.index') }}" class="mt-8 flex flex-col gap-3 rounded-3xl border border-arena bg-white/85 p-3 shadow-sm backdrop-blur sm:flex-row sm:items-end sm:p-4" role="search">
+                    @if ($categoriaActiva !== null)
+                        <input type="hidden" name="categoria" value="{{ $categoriaActiva->slug }}">
+                    @endif
+                    <div class="min-w-0 flex-1">
+                        <label for="buscar" class="mb-1.5 block text-sm font-bold text-tinta/75">Buscar en el catálogo</label>
+                        <div class="relative">
+                            <svg class="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-terracota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                            <input id="buscar" name="buscar" type="search" value="{{ $buscar }}" placeholder="Cuenco, lavanda, joyería…" autocomplete="off" class="min-h-12 w-full rounded-full border border-arena bg-white pr-4 pl-12 text-base text-tinta placeholder:text-tinta/45 focus:border-terracota focus:ring-4 focus:ring-terracota/15 focus:outline-none">
+                        </div>
+                    </div>
+                    <div class="sm:w-56">
+                        <label for="orden" class="mb-1.5 block text-sm font-bold text-tinta/75">Ordenar por</label>
+                        <select id="orden" name="orden" class="min-h-12 w-full rounded-full border border-arena bg-white px-4 text-base font-medium text-tinta focus:border-terracota focus:ring-4 focus:ring-terracota/15 focus:outline-none">
+                            <option value="relevancia" @selected($orden === 'relevancia')>Relevancia</option>
+                            <option value="nombre" @selected($orden === 'nombre')>Nombre A-Z</option>
+                            <option value="precio-menor" @selected($orden === 'precio-menor')>Precio: menor a mayor</option>
+                            <option value="precio-mayor" @selected($orden === 'precio-mayor')>Precio: mayor a menor</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="boton-principal min-h-12 rounded-full px-6 text-base font-bold text-white shadow-md shadow-terracota/25 transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Buscar</button>
+                    @if ($buscar !== '' || $orden !== 'relevancia' || $categoriaActiva !== null)
+                        <a href="{{ route('catalogo.index') }}" class="inline-flex min-h-12 items-center justify-center rounded-full px-4 text-base font-bold text-terracota underline decoration-terracota/40 underline-offset-4 transition hover:text-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Limpiar</a>
+                    @endif
+                </form>
 
                 <nav class="mt-9 flex flex-wrap gap-2.5" aria-label="Filtrar por categoría">
-                    <a href="{{ route('catalogo.index') }}" @if ($categoriaActiva === null) aria-current="page" @endif class="inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota {{ $categoriaActiva === null ? 'bg-gradient-to-br from-terracota-claro to-terracota text-white shadow-md shadow-terracota/30' : 'bg-white text-tinta/75 ring-1 ring-arena hover:text-terracota hover:ring-terracota/40' }}">Todas</a>
+                    <a href="{{ route('catalogo.index', array_filter(['buscar' => $buscar, 'orden' => $orden !== 'relevancia' ? $orden : null])) }}" @if ($categoriaActiva === null) aria-current="page" @endif class="inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota {{ $categoriaActiva === null ? 'bg-gradient-to-br from-terracota-claro to-terracota text-white shadow-md shadow-terracota/30' : 'bg-white text-tinta/75 ring-1 ring-arena hover:text-terracota hover:ring-terracota/40' }}">Todas</a>
                     @foreach ($categorias as $categoria)
-                        <a href="{{ route('catalogo.index', ['categoria' => $categoria->slug]) }}" @if ($categoriaActiva?->id === $categoria->id) aria-current="page" @endif class="inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota {{ $categoriaActiva?->id === $categoria->id ? 'bg-gradient-to-br from-terracota-claro to-terracota text-white shadow-md shadow-terracota/30' : 'bg-white text-tinta/75 ring-1 ring-arena hover:text-terracota hover:ring-terracota/40' }}">{{ $categoria->nombre }}</a>
+                        <a href="{{ route('catalogo.index', array_merge(['categoria' => $categoria->slug], array_filter(['buscar' => $buscar, 'orden' => $orden !== 'relevancia' ? $orden : null]))) }}" @if ($categoriaActiva?->id === $categoria->id) aria-current="page" @endif class="inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota {{ $categoriaActiva?->id === $categoria->id ? 'bg-gradient-to-br from-terracota-claro to-terracota text-white shadow-md shadow-terracota/30' : 'bg-white text-tinta/75 ring-1 ring-arena hover:text-terracota hover:ring-terracota/40' }}">{{ $categoria->nombre }}</a>
                     @endforeach
                 </nav>
             </div>
@@ -108,9 +136,14 @@
             <div class="mx-auto max-w-[90rem] px-4 pb-24 sm:px-8 lg:px-10">
                 @if ($productos->isEmpty())
                     <div class="rounded-3xl border border-dashed border-arena bg-crema/60 px-6 py-16 text-center">
-                        <p class="font-titulares text-2xl font-semibold">Todavía no hay piezas aquí</p>
-                        <p class="mx-auto mt-3 max-w-md leading-relaxed text-tinta/70">Esta categoría está esperando a sus artesanos. Mientras tanto, date una vuelta por el resto de la tienda.</p>
-                        <a href="{{ route('catalogo.index') }}" class="mt-7 inline-block boton-principal rounded-full px-6 py-3 font-semibold text-white shadow-md shadow-terracota/25 transition hover:-translate-y-0.5 hover:bg-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Ver todo el catálogo</a>
+                        @if ($buscar !== '')
+                            <p class="font-titulares text-2xl font-semibold">Sin resultados para «{{ $buscar }}»</p>
+                            <p class="mx-auto mt-3 max-w-md text-base leading-relaxed text-tinta/70">Prueba con otra palabra o limpia la búsqueda para ver todas las piezas de la tienda.</p>
+                        @else
+                            <p class="font-titulares text-2xl font-semibold">Todavía no hay piezas aquí</p>
+                            <p class="mx-auto mt-3 max-w-md leading-relaxed text-tinta/70">Esta categoría está esperando a sus artesanos. Mientras tanto, date una vuelta por el resto de la tienda.</p>
+                        @endif
+                        <a href="{{ route('catalogo.index') }}" class="mt-7 inline-block boton-principal rounded-full px-6 py-3 font-semibold text-white shadow-md shadow-terracota/25 transition hover:-translate-y-0.5 hover:bg-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Limpiar y ver todo el catálogo</a>
                     </div>
                 @else
                     @php

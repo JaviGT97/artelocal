@@ -8,7 +8,11 @@
         Administración
     </p>
     <h1 class="mt-4 font-titulares text-4xl font-bold tracking-tight sm:text-5xl">Usuarios</h1>
-    <p class="mt-3 max-w-2xl text-lg text-tinta/70">Cambia el rol de cada cuenta. Nadie puede quitarse a sí mismo el rol de administrador ni dejar la tienda sin administradores.</p>
+    <p class="mt-3 max-w-2xl text-lg text-tinta/70">Crea, edita y elimina cuentas y cambia su rol. Nadie puede eliminarse a sí mismo, quitarse el rol de administrador ni dejar la tienda sin administradores.</p>
+
+    <div class="mt-8">
+        <a href="{{ route('administracion.usuarios.crear') }}" class="inline-flex min-h-12 items-center justify-center boton-principal rounded-full px-7 py-3 font-semibold text-white shadow-md shadow-terracota/25 transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Nuevo usuario</a>
+    </div>
 
     <form method="GET" action="{{ route('administracion.usuarios.index') }}" class="mt-8 flex max-w-3xl flex-wrap items-end gap-3 rounded-3xl border border-arena bg-white p-5 shadow-sm" role="search">
         <div class="min-w-56 flex-1">
@@ -33,6 +37,7 @@
                         <th scope="col" class="px-5 py-4 font-bold">Registrado</th>
                         <th scope="col" class="px-5 py-4 font-bold">Rol actual</th>
                         <th scope="col" class="px-5 py-4 font-bold">Cambiar rol</th>
+                        <th scope="col" class="px-5 py-4 font-bold">Acciones</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-arena/70">
@@ -59,6 +64,26 @@
                                     <button type="submit" class="inline-flex min-h-11 items-center rounded-full px-4 py-2 font-semibold text-terracota transition hover:bg-crema focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Guardar</button>
                                 </form>
                             </td>
+                            <td class="px-5 py-4">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <a href="{{ route('administracion.usuarios.editar', $usuario) }}" class="inline-flex min-h-11 items-center rounded-full px-4 py-2 font-semibold text-oliva transition hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oliva">Editar</a>
+                                    @php
+                                        $detalleBorrado = 'Se eliminará la cuenta de '.$usuario->name.'.';
+                                        if ($usuario->tienda) {
+                                            $detalleBorrado .= ' También se borrarán su tienda «'.$usuario->tienda->nombre.'» y los productos de esa tienda.';
+                                        }
+                                        if ($usuario->direcciones_count > 0) {
+                                            $detalleBorrado .= ' También se borrarán sus '.$usuario->direcciones_count.' direcciones.';
+                                        }
+                                        $detalleBorrado .= ' Esta acción no se puede deshacer.';
+                                    @endphp
+                                    <form method="POST" action="{{ route('administracion.usuarios.eliminar', $usuario) }}" onsubmit="return confirm({{ Js::from($detalleBorrado) }})">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="inline-flex min-h-11 items-center rounded-full px-4 py-2 font-semibold text-terracota-oscuro transition hover:bg-terracota-suave focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Eliminar</button>
+                                    </form>
+                                </div>
+                            </td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -82,6 +107,24 @@
                         </select>
                         <button type="submit" class="inline-flex min-h-11 items-center rounded-full px-4 py-2 font-semibold text-terracota transition hover:bg-crema focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Guardar</button>
                     </form>
+                    <div class="mt-4 flex flex-wrap items-center gap-2">
+                        <a href="{{ route('administracion.usuarios.editar', $usuario) }}" class="inline-flex min-h-11 items-center rounded-full px-4 py-2 font-semibold text-oliva transition hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oliva">Editar</a>
+                        @php
+                            $detalleBorrado = 'Se eliminará la cuenta de '.$usuario->name.'.';
+                            if ($usuario->tienda) {
+                                $detalleBorrado .= ' También se borrarán su tienda «'.$usuario->tienda->nombre.'» y los productos de esa tienda.';
+                            }
+                            if ($usuario->direcciones_count > 0) {
+                                $detalleBorrado .= ' También se borrarán sus '.$usuario->direcciones_count.' direcciones.';
+                            }
+                            $detalleBorrado .= ' Esta acción no se puede deshacer.';
+                        @endphp
+                        <form method="POST" action="{{ route('administracion.usuarios.eliminar', $usuario) }}" onsubmit="return confirm({{ Js::from($detalleBorrado) }})">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="inline-flex min-h-11 items-center rounded-full px-4 py-2 font-semibold text-terracota-oscuro transition hover:bg-terracota-suave focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Eliminar</button>
+                        </form>
+                    </div>
                 </article>
             @endforeach
         </div>

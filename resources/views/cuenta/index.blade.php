@@ -114,12 +114,15 @@
                             <dd class="mt-1"><span class="inline-block rounded-full bg-crema px-3 py-1 text-sm font-bold text-terracota-oscuro ring-1 ring-arena">{{ $etiquetaRol }}</span></dd>
                         </div>
                     </dl>
-                    <p class="mt-6 text-sm leading-relaxed text-tinta/60">Editar tus datos y direcciones llegará en un próximo paso.</p>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <a href="{{ route('cuenta.perfil') }}" class="inline-flex min-h-11 items-center justify-center boton-principal rounded-full px-5 py-2.5 font-semibold text-white shadow-md shadow-terracota/25 transition hover:-translate-y-0.5 hover:bg-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota max-sm:w-full">Editar mi perfil</a>
+                        <a href="{{ route('cuenta.direcciones.index') }}" class="inline-flex min-h-11 items-center justify-center rounded-full border border-arena bg-white px-5 py-2.5 font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota max-sm:w-full">Mis direcciones</a>
+                    </div>
                 </section>
 
                 <section data-revelar class="tarjeta-moderna rounded-3xl border border-arena bg-white p-5 shadow-sm sm:p-7" aria-labelledby="titulo-pedidos">
                     <h2 id="titulo-pedidos" class="font-titulares text-2xl font-semibold">Mis pedidos</h2>
-                    <p class="mt-5 leading-relaxed text-tinta/70">Todavía no tienes pedidos. Cuando compres tu primera pieza, podrás seguirla desde aquí.</p>
+                    <p class="mt-5 leading-relaxed text-tinta/70">Todavía no tienes pedidos. El pago en línea llegará en un próximo paso; cuando compres tu primera pieza, podrás seguirla desde aquí.</p>
                     <a href="{{ route('catalogo.index') }}" class="mt-6 inline-block boton-principal rounded-full px-6 py-3 font-semibold text-white shadow-md shadow-terracota/25 transition hover:-translate-y-0.5 hover:bg-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Ver el catálogo</a>
                 </section>
 

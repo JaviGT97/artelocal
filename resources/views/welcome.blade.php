@@ -32,11 +32,13 @@
                 @endguest
             </nav>
             <div class="flex items-center gap-2 sm:gap-3">
+                @if (auth()->guest() || auth()->user()->esCliente())
                 <a href="{{ route('carrito.index') }}" class="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3 py-2.5 sm:inline-flex text-sm font-semibold text-tinta/80 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Carrito
                     @if (array_sum(session('carrito', [])) > 0)
                         <span class="ml-1.5 inline-flex min-w-6 items-center justify-center rounded-full bg-gradient-to-br from-terracota-claro to-terracota px-1.5 py-0.5 text-xs font-bold text-white shadow-sm ring-2 ring-white">{{ array_sum(session('carrito', [])) }}</span>
                     @endif
                 </a>
+                @endif
                 @guest
                     <a href="{{ route('acceso') }}" class="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:bg-crema hover:text-terracota sm:inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Acceder</a>
                     <a href="{{ route('registro') }}" class="hidden whitespace-nowrap rounded-full boton-principal px-5 py-2 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:inline-flex sm:min-h-11 sm:items-center">Registrarse</a>
@@ -71,11 +73,13 @@
                     <a href="#artesanos" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Para artesanos</a>
                     <a href="#planes" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Planes</a>
                 @endguest
+                @if (auth()->guest() || auth()->user()->esCliente())
                 <a href="{{ route('carrito.index') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Carrito
                     @if (array_sum(session('carrito', [])) > 0)
                         <span class="ml-2 inline-flex min-w-6 items-center justify-center rounded-full bg-gradient-to-br from-terracota-claro to-terracota px-1.5 py-0.5 text-xs font-bold text-white shadow-sm ring-2 ring-white">{{ array_sum(session('carrito', [])) }}</span>
                     @endif
                 </a>
+                @endif
                 @guest
                     <a href="{{ route('acceso') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Acceder</a>
                     <a href="{{ route('registro') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Registrarse</a>
@@ -470,6 +474,7 @@
                             <p class="mt-2 flex-1 leading-relaxed text-tinta/70">Conoce los talleres y entra en su escaparate.</p>
                             <span class="mt-4 font-semibold text-terracota">Ver tiendas →</span>
                         </a>
+                        @if (auth()->guest() || auth()->user()->esCliente())
                         <a href="{{ route('carrito.index') }}" class="group tarjeta-moderna flex flex-col rounded-3xl border border-arena bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">
                             <h2 class="font-titulares text-xl font-semibold">Tu carrito</h2>
                             <p class="mt-2 flex-1 leading-relaxed text-tinta/70">
@@ -481,6 +486,7 @@
                             </p>
                             <span class="mt-4 font-semibold text-terracota">Ver carrito →</span>
                         </a>
+                        @endif
                         <a href="{{ route('cuenta') }}" class="group tarjeta-moderna flex flex-col rounded-3xl border border-arena bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">
                             <h2 class="font-titulares text-xl font-semibold">Mi cuenta</h2>
                             <p class="mt-2 flex-1 leading-relaxed text-tinta/70">Tu perfil y tus direcciones de envío.</p>
@@ -641,7 +647,9 @@
                             <li><a href="{{ route('mi-tienda.resumen') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Mi tienda</a></li>
                         @endif
                     @endauth
+                    @if (auth()->guest() || auth()->user()->esCliente())
                     <li><a href="{{ route('carrito.index') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Carrito</a></li>
+                    @endif
                 </ul>
             </nav>
             <nav aria-label="Información legal">

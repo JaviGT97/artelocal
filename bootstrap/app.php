@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\SoloAdministradores;
+use App\Http\Middleware\SoloInvitadosYClientes;
 use App\Http\Middleware\SoloArtesanos;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -16,7 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->redirectGuestsTo(fn () => route('acceso'));
         $middleware->redirectUsersTo('/cuenta');
-        $middleware->alias(['administrador' => SoloAdministradores::class, 'artesano' => SoloArtesanos::class]);
+        $middleware->alias(['administrador' => SoloAdministradores::class, 'artesano' => SoloArtesanos::class, 'comprador' => SoloInvitadosYClientes::class]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
     })->create();

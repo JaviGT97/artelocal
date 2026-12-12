@@ -39,7 +39,7 @@
                     <div class="h-full rounded-full bg-gradient-to-r from-terracota-claro to-terracota" style="width: {{ min(100, $limiteProductos > 0 ? round($totalProductos * 100 / $limiteProductos) : 0) }}%"></div>
                 </div>
                 @if ($totalProductos >= $limiteProductos)
-                    <p class="mt-3 font-medium text-terracota-oscuro">Has alcanzado el límite de tu plan. <a href="/#planes" class="font-semibold underline underline-offset-4">Revisa los planes</a> si tu taller necesita más espacio.</p>
+                    <p class="mt-3 font-medium text-terracota-oscuro">Has alcanzado el límite de tu plan. <a href="{{ route('mi-tienda.plan.index') }}" class="font-semibold underline underline-offset-4">Revisa los planes</a> si tu taller necesita más espacio.</p>
                 @endif
             @endif
         </section>

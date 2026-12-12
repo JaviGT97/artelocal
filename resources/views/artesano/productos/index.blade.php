@@ -27,7 +27,7 @@
     @if (! $puedeAnadir)
         <p class="mt-8 max-w-3xl rounded-3xl border border-arena bg-white p-6 text-lg text-tinta/75 shadow-sm" role="status">
             Has alcanzado el límite de {{ $limiteProductos }} productos del plan {{ $tienda->plan_formateado }}.
-            <a href="/#planes" class="font-semibold text-terracota underline underline-offset-4">Revisa los planes de ArteLocal</a>
+            <a href="{{ route('mi-tienda.plan.index') }}" class="font-semibold text-terracota underline underline-offset-4">Revisa los planes de ArteLocal</a>
             si tu taller necesita más espacio.
         </p>
     @endif

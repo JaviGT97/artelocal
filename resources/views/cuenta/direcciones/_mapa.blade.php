@@ -65,7 +65,7 @@
         <p data-estado-mapa class="mt-4 min-h-12 rounded-2xl bg-crema px-4 py-3 text-sm leading-relaxed font-medium text-tinta/75" role="status" aria-live="polite">El mapa está preparado, pero todavía no se ha cargado ningún contenido de Google.</p>
         <p class="mt-3 flex gap-2 text-sm leading-relaxed text-tinta/65">
             <svg class="mt-0.5 h-5 w-5 shrink-0 text-oliva" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
-            <span>Tu ubicación solo se pide si pulsas «Usar mi ubicación», se usa en tu navegador para centrar el mapa y rellenar los campos, y ArteLocal no la guarda.</span>
+            <span>Tu ubicación solo se pide si pulsas «Usar mi ubicación», se usa en tu navegador para centrar el mapa y tratar de rellenar los campos mediante OpenStreetMap, y ArteLocal no la guarda.</span>
         </p>
         <noscript>
             <p class="mt-3 rounded-2xl bg-terracota-suave px-4 py-3 text-sm leading-relaxed font-medium text-terracota-oscuro">Sin JavaScript el mapa y la ubicación no están disponibles, pero puedes completar y guardar la dirección igualmente.</p>

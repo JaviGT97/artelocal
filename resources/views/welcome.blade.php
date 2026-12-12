@@ -19,7 +19,7 @@
                 <span class="flex h-10 w-10 items-center justify-center rounded-t-full rounded-b-xl bg-gradient-to-b from-terracota-claro to-terracota font-titulares text-xl font-bold text-white shadow-sm" aria-hidden="true">A</span>
                 <span class="font-titulares text-2xl font-bold tracking-tight">Arte<span class="text-terracota">Local</span></span>
             </a>
-            <nav class="hidden items-center gap-5 text-sm font-medium lg:flex xl:gap-8" aria-label="Navegación principal">
+            <nav class="hidden items-center gap-6 text-sm font-medium lg:flex xl:gap-10" aria-label="Navegación principal">
                 <a href="#inicio" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Inicio</a>
                 <a href="#categorias" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Categorías</a>
                 <a href="{{ route('catalogo.index') }}" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Catálogo</a>
@@ -43,7 +43,6 @@
                         <button type="submit" class="whitespace-nowrap rounded-full border-2 border-oliva bg-white px-4 py-2 text-sm font-semibold text-oliva transition hover:-translate-y-px hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva sm:px-5">Salir</button>
                     </form>
                 @endauth
-                <a href="#artesanos" class="hidden whitespace-nowrap rounded-full bg-terracota px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-px hover:bg-terracota-oscuro hover:shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota xl:inline-block xl:px-5">Vender en ArteLocal</a>
             </div>
         </div>
     </header>

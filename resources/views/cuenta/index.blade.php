@@ -139,12 +139,13 @@
         <div class="mx-auto flex max-w-[90rem] flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-tinta/65 sm:flex-row sm:px-8 lg:px-10">
             <p><span class="font-titulares text-lg font-bold text-tinta">Arte<span class="text-terracota">Local</span></span> · Del taller a tu casa, desde Andalucía. <span class="text-tinta/50">© 2026</span></p>
             <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2" aria-label="Enlaces legales">
-                <a href="#" class="enlace-pie inline-flex min-h-11 items-center rounded-md px-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Aviso legal</a>
-                <a href="#" class="enlace-pie inline-flex min-h-11 items-center rounded-md px-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Privacidad</a>
-                <a href="#" class="enlace-pie inline-flex min-h-11 items-center rounded-md px-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Términos</a>
-                <a href="#" class="enlace-pie inline-flex min-h-11 items-center rounded-md px-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Cookies</a>
+                <a href="{{ route('aviso-legal') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md px-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Aviso legal</a>
+                <a href="{{ route('privacidad') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md px-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Privacidad</a>
+                <a href="{{ route('terminos') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md px-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Términos</a>
+                <a href="{{ route('cookies') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md px-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Cookies</a>
             </nav>
         </div>
     </footer>
+    @include('componentes.banner-cookies')
 </body>
 </html>

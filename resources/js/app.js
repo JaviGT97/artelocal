@@ -75,3 +75,28 @@ if (elementosRevelables.length > 0 && !movimientoReducido && 'IntersectionObserv
         observador.observe(elemento);
     });
 }
+
+const bannerCookies = document.querySelector('[data-banner-cookies]');
+
+if (bannerCookies) {
+    const eleccionGuardada = document.cookie
+        .split('; ')
+        .find((fila) => fila.startsWith('eleccion_cookies='));
+
+    const guardarEleccion = (eleccion) => {
+        const caducidad = new Date(Date.now() + 180 * 24 * 60 * 60 * 1000).toUTCString();
+        document.cookie = `eleccion_cookies=${eleccion}; expires=${caducidad}; path=/; SameSite=Lax`;
+        bannerCookies.classList.add('hidden');
+    };
+
+    if (!eleccionGuardada) {
+        bannerCookies.classList.remove('hidden');
+    }
+
+    bannerCookies
+        .querySelector('[data-aceptar-cookies]')
+        .addEventListener('click', () => guardarEleccion('aceptadas'));
+    bannerCookies
+        .querySelector('[data-rechazar-cookies]')
+        .addEventListener('click', () => guardarEleccion('rechazadas'));
+}

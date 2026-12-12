@@ -4,6 +4,7 @@ use App\Http\Controllers\AutenticacionController;
 use App\Http\Controllers\CarritoController;
 use App\Http\Controllers\CatalogoController;
 use App\Http\Controllers\CuentaController;
+use App\Http\Controllers\LegalController;
 use App\Http\Controllers\ProductoController;
 use Illuminate\Support\Facades\Route;
 
@@ -29,3 +30,8 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/salir', [AutenticacionController::class, 'salir'])->middleware('auth')->name('salir');
 Route::get('/cuenta', [CuentaController::class, 'index'])->middleware('auth')->name('cuenta');
+
+Route::get('/aviso-legal', [LegalController::class, 'avisoLegal'])->name('aviso-legal');
+Route::get('/privacidad', [LegalController::class, 'privacidad'])->name('privacidad');
+Route::get('/terminos', [LegalController::class, 'terminos'])->name('terminos');
+Route::get('/cookies', [LegalController::class, 'cookies'])->name('cookies');

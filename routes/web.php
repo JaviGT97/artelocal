@@ -3,6 +3,8 @@
 use App\Http\Controllers\Administracion\CategoriasController;
 use App\Http\Controllers\Administracion\PanelController;
 use App\Http\Controllers\Administracion\ProductosController;
+use App\Http\Controllers\Administracion\RegistrosController;
+use App\Http\Controllers\Administracion\TiendasController;
 use App\Http\Controllers\Administracion\UsuariosController;
 use App\Http\Controllers\Artesano\PanelController as PanelArtesanoController;
 use App\Http\Controllers\Artesano\PlanController as PlanArtesanoController;
@@ -84,6 +86,15 @@ Route::middleware(['auth', 'administrador'])->prefix('administracion')->name('ad
     Route::patch('/usuarios/{usuario}', [UsuariosController::class, 'actualizar'])->name('usuarios.actualizar');
     Route::delete('/usuarios/{usuario}', [UsuariosController::class, 'eliminar'])->name('usuarios.eliminar');
     Route::patch('/usuarios/{usuario}/rol', [UsuariosController::class, 'actualizarRol'])->name('usuarios.rol');
+    Route::get('/tiendas', [TiendasController::class, 'index'])->name('tiendas.index');
+    Route::get('/tiendas/crear', [TiendasController::class, 'crear'])->name('tiendas.crear');
+    Route::post('/tiendas', [TiendasController::class, 'guardar'])->name('tiendas.guardar');
+    Route::get('/tiendas/{tienda}/editar', [TiendasController::class, 'editar'])->name('tiendas.editar');
+    Route::patch('/tiendas/{tienda}', [TiendasController::class, 'actualizar'])->name('tiendas.actualizar');
+    Route::post('/tiendas/{tienda}/alternar', [TiendasController::class, 'alternar'])->name('tiendas.alternar');
+    Route::delete('/tiendas/{tienda}', [TiendasController::class, 'eliminar'])->name('tiendas.eliminar');
+    Route::get('/registros', [RegistrosController::class, 'index'])->name('registros.index');
+    Route::get('/registros/{registro}', [RegistrosController::class, 'mostrar'])->name('registros.mostrar');
 });
 
 Route::middleware('auth')->group(function () {

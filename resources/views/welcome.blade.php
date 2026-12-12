@@ -13,34 +13,34 @@
 <body class="flex min-h-screen flex-col overflow-x-clip bg-white font-texto text-tinta antialiased">
     <div id="app"></div>
 
-    <header class="sticky top-0 z-40 border-b border-arena/80 bg-white/90 shadow-[0_1px_12px_rgb(34_28_21/0.04)] backdrop-blur">
+    <header data-cabecera class="cabecera-principal sticky top-0 z-40 border-b border-arena/80 bg-white/80 shadow-[0_1px_12px_rgb(34_28_21/0.04)] backdrop-blur-xl">
         <div class="mx-auto flex max-w-[90rem] items-center justify-between gap-4 px-4 py-3.5 sm:px-8 lg:px-10">
-            <a href="#inicio" class="flex shrink-0 items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota" aria-label="ArteLocal, ir al inicio">
-                <span class="flex h-10 w-10 items-center justify-center rounded-t-full rounded-b-xl bg-gradient-to-b from-terracota-claro to-terracota font-titulares text-xl font-bold text-white shadow-sm" aria-hidden="true">A</span>
+            <a href="#inicio" class="group flex shrink-0 items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota" aria-label="ArteLocal, ir al inicio">
+                <span class="flex h-10 w-10 items-center justify-center rounded-t-full rounded-b-xl bg-gradient-to-b from-terracota-claro to-terracota font-titulares text-xl font-bold text-white shadow-md shadow-terracota/30 transition duration-300 group-hover:-rotate-3 group-hover:scale-105" aria-hidden="true">A</span>
                 <span class="font-titulares text-xl font-bold tracking-tight sm:text-2xl">Arte<span class="text-terracota">Local</span></span>
             </a>
             <nav class="hidden items-center gap-6 text-sm font-medium lg:flex xl:gap-10" aria-label="Navegación principal">
-                <a href="#inicio" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Inicio</a>
+                <a href="#inicio" aria-current="page" class="enlace-nav enlace-nav-activo whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Inicio</a>
                 <a href="#categorias" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Categorías</a>
                 <a href="{{ route('catalogo.index') }}" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Catálogo</a>
                 <a href="#artesanos" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Para artesanos</a>
                 <a href="#planes" class="enlace-nav whitespace-nowrap rounded-md py-1 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Planes</a>
             </nav>
             <div class="flex items-center gap-2 sm:gap-3">
-                <a href="{{ route('carrito.index') }}" class="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3 py-2.5 sm:inline-flex text-sm font-semibold text-tinta/80 transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Carrito
+                <a href="{{ route('carrito.index') }}" class="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3 py-2.5 sm:inline-flex text-sm font-semibold text-tinta/80 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Carrito
                     @if (array_sum(session('carrito', [])) > 0)
-                        <span class="ml-1.5 inline-flex min-w-6 items-center justify-center rounded-full bg-terracota px-1.5 py-0.5 text-xs font-bold text-white">{{ array_sum(session('carrito', [])) }}</span>
+                        <span class="ml-1.5 inline-flex min-w-6 items-center justify-center rounded-full bg-gradient-to-br from-terracota-claro to-terracota px-1.5 py-0.5 text-xs font-bold text-white shadow-sm ring-2 ring-white">{{ array_sum(session('carrito', [])) }}</span>
                     @endif
                 </a>
                 @guest
-                    <a href="{{ route('acceso') }}" class="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 sm:inline-flex transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Acceder</a>
-                    <a href="{{ route('registro') }}" class="hidden whitespace-nowrap rounded-full border-2 border-oliva bg-white px-4 py-2 text-sm font-semibold text-oliva transition hover:-translate-y-px hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva sm:inline-flex sm:min-h-11 sm:items-center sm:px-5">Registrarse</a>
+                    <a href="{{ route('acceso') }}" class="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:bg-crema hover:text-terracota sm:inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Acceder</a>
+                    <a href="{{ route('registro') }}" class="hidden whitespace-nowrap rounded-full boton-principal px-5 py-2 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:inline-flex sm:min-h-11 sm:items-center">Registrarse</a>
                 @endguest
                 @auth
-                    <a href="{{ route('cuenta') }}" class="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 sm:inline-flex transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Mi cuenta</a>
+                    <a href="{{ route('cuenta') }}" class="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-tinta/80 transition hover:bg-crema hover:text-terracota sm:inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota sm:px-4">Mi cuenta</a>
                     <form method="POST" action="{{ route('salir') }}">
                         @csrf
-                        <button type="submit" class="hidden min-h-11 items-center whitespace-nowrap rounded-full border-2 border-oliva bg-white px-4 py-2 text-sm sm:inline-flex font-semibold text-oliva transition hover:-translate-y-px hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva sm:px-5">Salir</button>
+                        <button type="submit" class="hidden min-h-11 items-center whitespace-nowrap boton-secundario rounded-full border-2 border-oliva bg-white px-4 py-2 text-sm sm:inline-flex font-semibold text-oliva transition hover:-translate-y-px hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva sm:px-5">Salir</button>
                     </form>
                 @endauth
                 <button type="button" data-boton-menu class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-arena bg-white text-tinta transition hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota lg:hidden" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
@@ -48,27 +48,27 @@
                 </button>
             </div>
         </div>
-        <nav id="menu-movil" class="hidden border-t border-arena/80 bg-white px-4 py-3 sm:px-8 lg:hidden" aria-label="Navegación móvil">
+        <nav id="menu-movil" class="hidden border-t border-arena/80 bg-white/95 px-4 py-4 shadow-lg shadow-terracota/10 backdrop-blur-xl sm:px-8 lg:hidden" aria-label="Navegación móvil">
             <div class="mx-auto flex max-w-[90rem] flex-col gap-1">
-                <a href="/" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Inicio</a>
-                <a href="#categorias" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Categorías</a>
-                <a href="{{ route('catalogo.index') }}" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Catálogo</a>
-                <a href="#artesanos" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Para artesanos</a>
-                <a href="#planes" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Planes</a>
-                <a href="{{ route('carrito.index') }}" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Carrito
+                <a href="/" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Inicio</a>
+                <a href="#categorias" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Categorías</a>
+                <a href="{{ route('catalogo.index') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Catálogo</a>
+                <a href="#artesanos" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Para artesanos</a>
+                <a href="#planes" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Planes</a>
+                <a href="{{ route('carrito.index') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Carrito
                     @if (array_sum(session('carrito', [])) > 0)
-                        <span class="ml-2 inline-flex min-w-6 items-center justify-center rounded-full bg-terracota px-1.5 py-0.5 text-xs font-bold text-white">{{ array_sum(session('carrito', [])) }}</span>
+                        <span class="ml-2 inline-flex min-w-6 items-center justify-center rounded-full bg-gradient-to-br from-terracota-claro to-terracota px-1.5 py-0.5 text-xs font-bold text-white shadow-sm ring-2 ring-white">{{ array_sum(session('carrito', [])) }}</span>
                     @endif
                 </a>
                 @guest
-                    <a href="{{ route('acceso') }}" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Acceder</a>
-                    <a href="{{ route('registro') }}" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Registrarse</a>
+                    <a href="{{ route('acceso') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Acceder</a>
+                    <a href="{{ route('registro') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Registrarse</a>
                 @endguest
                 @auth
-                    <a href="{{ route('cuenta') }}" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Mi cuenta</a>
+                    <a href="{{ route('cuenta') }}" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota">Mi cuenta</a>
                     <form method="POST" action="{{ route('salir') }}">
                         @csrf
-                        <button type="submit" class="flex min-h-11 items-center rounded-xl px-4 py-2.5 font-medium text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota w-full text-left">Salir</button>
+                        <button type="submit" class="flex min-h-12 items-center rounded-2xl px-4 py-3 text-base font-semibold text-tinta/85 transition hover:bg-crema hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota w-full text-left">Salir</button>
                     </form>
                 @endauth
             </div>
@@ -88,22 +88,27 @@
             <div class="patron-puntos absolute inset-y-0 right-0 hidden w-2/5 opacity-70 lg:block" aria-hidden="true"></div>
             <div class="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-oliva-suave/60 blur-3xl" aria-hidden="true"></div>
             <div class="relative mx-auto grid max-w-[90rem] items-center gap-10 px-4 pt-12 pb-16 sm:gap-14 sm:pt-16 sm:pb-20 sm:px-8 lg:px-10 lg:grid-cols-2 lg:gap-16 lg:pt-24 lg:pb-28">
-                <div>
+                <div data-revelar>
                     <h1 class="font-titulares text-[2.35rem] leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl xl:text-7xl">
-                        Compra a los artesanos de tu tierra, <span class="text-terracota">sin intermediarios abusivos</span>
+                        Compra a los artesanos de tu tierra, <span class="texto-degradado">sin intermediarios abusivos</span>
                     </h1>
                     <p class="mt-7 max-w-xl text-lg leading-relaxed text-tinta/75">
                         Piezas con historia de pequeños talleres andaluces en una sola tienda. Compras directamente a quien las hace, y esa persona cobra lo justo por su trabajo.
                     </p>
                     <div class="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
-                        <a href="#categorias" class="inline-flex min-h-12 items-center justify-center rounded-full bg-terracota px-7 py-3.5 text-center font-semibold text-white shadow-md shadow-terracota/25 transition hover:-translate-y-0.5 hover:bg-terracota-oscuro hover:shadow-lg hover:shadow-terracota/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Ver categorías</a>
-                        <a href="#artesanos" class="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-oliva bg-white px-7 py-3.5 text-center font-semibold text-oliva transition hover:-translate-y-0.5 hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva">Vender en ArteLocal</a>
+                        <a href="#categorias" class="inline-flex min-h-12 items-center justify-center boton-principal rounded-full px-7 py-3.5 text-center font-semibold text-white shadow-md shadow-terracota/25 transition hover:-translate-y-0.5 hover:bg-terracota-oscuro hover:shadow-lg hover:shadow-terracota/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Ver categorías</a>
+                        <a href="#artesanos" class="inline-flex min-h-12 items-center justify-center boton-secundario rounded-full border-2 border-oliva bg-white px-7 py-3.5 text-center font-semibold text-oliva transition hover:-translate-y-0.5 hover:bg-oliva-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oliva">Vender en ArteLocal</a>
                     </div>
+                    <ul class="mt-8 flex flex-wrap gap-2.5" aria-label="Garantías de ArteLocal">
+                        <li class="distintivo-confianza"><svg class="h-4 w-4 text-oliva" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Pago seguro con Stripe</li>
+                        <li class="distintivo-confianza"><svg class="h-4 w-4 text-oliva" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Envío desde el taller</li>
+                        <li class="distintivo-confianza"><svg class="h-4 w-4 text-oliva" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>Trato directo</li>
+                    </ul>
                 </div>
                 <div class="relative mx-auto w-full max-w-md lg:max-w-none">
                     <div class="absolute -top-8 -right-4 h-32 w-32 rounded-full bg-oliva-suave" aria-hidden="true"></div>
                     <div class="absolute -bottom-10 -left-6 h-24 w-24 rounded-full border-[10px] border-terracota-suave" aria-hidden="true"></div>
-                    <div class="relative rounded-t-[7rem] rounded-b-[2rem] sm:rounded-t-[11rem] border border-arena bg-white p-3 shadow-[0_24px_50px_-20px_rgb(140_59_26/0.35)]">
+                    <div data-revelar class="flotacion-suave relative rounded-t-[7rem] rounded-b-[2rem] sm:rounded-t-[11rem] border border-arena bg-white p-3 shadow-[0_24px_50px_-20px_rgb(140_59_26/0.35)]">
                         <div class="patron-puntos-suave relative overflow-hidden rounded-t-[6.5rem] rounded-b-[1.6rem] bg-gradient-to-b from-terracota-suave/80 via-crema to-white px-4 pt-10 pb-7 sm:rounded-t-[10rem] sm:px-8 sm:pt-12">
                             <p class="text-center font-titulares text-2xl font-semibold text-tinta sm:text-3xl">Tu escaparate en ArteLocal</p>
                             <div class="mx-auto mt-7 max-w-sm rounded-3xl border border-arena bg-white p-5 text-left shadow-[0_18px_36px_-20px_rgb(34_28_21/0.45)]" aria-hidden="true">
@@ -156,7 +161,7 @@
 
         <section class="border-b border-arena/80 bg-white" aria-label="Valores de ArteLocal">
             <div class="mx-auto grid max-w-[90rem] gap-8 px-4 py-12 sm:px-8 md:grid-cols-3 md:gap-8 lg:px-10 lg:py-16">
-                <div class="flex gap-4">
+                <div data-revelar class="flex gap-4">
                     <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-terracota-suave text-terracota" aria-hidden="true">
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4 0-7-3-7-7V6l7-3 7 3v8c0 4-3 7-7 7Z"/><path d="m9 12 2 2 4-4"/></svg>
                     </span>
@@ -165,7 +170,7 @@
                         <p class="mt-1.5 leading-relaxed text-tinta/70">Piezas únicas o en series cortas, con el tiempo y el cuidado que no cabe en una cadena de montaje.</p>
                     </div>
                 </div>
-                <div class="flex gap-4">
+                <div data-revelar class="flex gap-4">
                     <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-oliva-suave text-oliva" aria-hidden="true">
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
                     </span>
@@ -174,7 +179,7 @@
                         <p class="mt-1.5 leading-relaxed text-tinta/70">El dinero se queda en tu entorno y ayuda a que los talleres y tiendas de siempre sigan abiertos.</p>
                     </div>
                 </div>
-                <div class="flex gap-4">
+                <div data-revelar class="flex gap-4">
                     <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-terracota-suave text-terracota" aria-hidden="true">
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>
                     </span>
@@ -193,12 +198,12 @@
                         <span class="h-px w-10 bg-terracota" aria-hidden="true"></span>
                         Categorías
                     </p>
-                    <h2 class="mt-4 font-titulares text-3xl font-bold tracking-tight text-balance sm:text-4xl">Oficios de siempre, tienda de hoy</h2>
+                    <h2 class="mt-4 font-titulares text-4xl font-bold tracking-tight text-balance sm:text-5xl">Oficios de siempre, tienda de hoy</h2>
                     <p class="mt-4 text-lg leading-relaxed text-tinta/70">Seis oficios para empezar, cada uno con su espacio para mostrar qué hace, cómo lo hace y qué puedes comprarle. Elige un oficio y entra a conocer a sus artesanos.</p>
                 </div>
                 <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 xl:grid-cols-3">
-                    <article class="group flex flex-col rounded-3xl border border-arena bg-gradient-to-b from-crema to-white p-6 sm:p-7 transition duration-300 hover:-translate-y-1.5 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)]">
-                        <span class="flex h-14 w-14 items-center justify-center rounded-t-full rounded-b-2xl bg-terracota text-white shadow-sm transition duration-300 group-hover:bg-terracota-oscuro" aria-hidden="true">
+                    <article data-revelar class="group flex flex-col rounded-3xl border border-arena bg-gradient-to-b from-crema to-white p-6 sm:p-7 transition duration-300 hover:-translate-y-1.5 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)]">
+                        <span class="flex h-14 w-14 items-center justify-center rounded-t-full rounded-b-2xl bg-terracota text-white shadow-md shadow-terracota/25 transition duration-300 group-hover:-rotate-3 group-hover:scale-105 group-hover:bg-terracota-oscuro" aria-hidden="true">
                             <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3c0 3-3 4-3 8a5 5 0 0 0 10 0c0-4-3-5-3-8"/><path d="M7 21h10"/></svg>
                         </span>
                         <h3 id="titulo-ceramica" class="mt-6 font-titulares text-2xl font-semibold">Cerámica</h3>
@@ -211,8 +216,8 @@
                             <svg class="h-4 w-4 transition duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                         </a>
                     </article>
-                    <article class="group flex flex-col rounded-3xl border border-arena bg-white p-6 sm:p-7 transition duration-300 hover:-translate-y-1.5 hover:border-oliva/40 hover:shadow-[0_20px_40px_-20px_rgb(91_98_54/0.45)]">
-                        <span class="flex h-14 w-14 items-center justify-center rounded-t-full rounded-b-2xl bg-oliva text-white shadow-sm transition duration-300 group-hover:bg-oliva-oscuro" aria-hidden="true">
+                    <article data-revelar class="group flex flex-col rounded-3xl border border-arena bg-white p-6 sm:p-7 transition duration-300 hover:-translate-y-1.5 hover:border-oliva/40 hover:shadow-[0_20px_40px_-20px_rgb(91_98_54/0.45)]">
+                        <span class="flex h-14 w-14 items-center justify-center rounded-t-full rounded-b-2xl bg-oliva text-white shadow-md shadow-oliva/25 transition duration-300 group-hover:-rotate-3 group-hover:scale-105 group-hover:bg-oliva-oscuro" aria-hidden="true">
                             <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c3-2 5 2 8 0s5 2 8 0M4 12c3-2 5 2 8 0s5 2 8 0M4 18c3-2 5 2 8 0s5 2 8 0"/></svg>
                         </span>
                         <h3 id="titulo-textil" class="mt-6 font-titulares text-2xl font-semibold">Textil</h3>
@@ -225,8 +230,8 @@
                             <svg class="h-4 w-4 transition duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                         </a>
                     </article>
-                    <article class="group flex flex-col rounded-3xl border border-arena bg-gradient-to-b from-crema to-white p-6 sm:p-7 transition duration-300 hover:-translate-y-1.5 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)]">
-                        <span class="flex h-14 w-14 items-center justify-center rounded-t-full rounded-b-2xl bg-terracota text-white shadow-sm transition duration-300 group-hover:bg-terracota-oscuro" aria-hidden="true">
+                    <article data-revelar class="group flex flex-col rounded-3xl border border-arena bg-gradient-to-b from-crema to-white p-6 sm:p-7 transition duration-300 hover:-translate-y-1.5 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)]">
+                        <span class="flex h-14 w-14 items-center justify-center rounded-t-full rounded-b-2xl bg-terracota text-white shadow-md shadow-terracota/25 transition duration-300 group-hover:-rotate-3 group-hover:scale-105 group-hover:bg-terracota-oscuro" aria-hidden="true">
                             <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg>
                         </span>
                         <h3 id="titulo-madera" class="mt-6 font-titulares text-2xl font-semibold">Madera</h3>
@@ -239,8 +244,8 @@
                             <svg class="h-4 w-4 transition duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                         </a>
                     </article>
-                    <article class="group flex flex-col rounded-3xl border border-arena bg-white p-6 sm:p-7 transition duration-300 hover:-translate-y-1.5 hover:border-oliva/40 hover:shadow-[0_20px_40px_-20px_rgb(91_98_54/0.45)]">
-                        <span class="flex h-14 w-14 items-center justify-center rounded-t-full rounded-b-2xl bg-oliva text-white shadow-sm transition duration-300 group-hover:bg-oliva-oscuro" aria-hidden="true">
+                    <article data-revelar class="group flex flex-col rounded-3xl border border-arena bg-white p-6 sm:p-7 transition duration-300 hover:-translate-y-1.5 hover:border-oliva/40 hover:shadow-[0_20px_40px_-20px_rgb(91_98_54/0.45)]">
+                        <span class="flex h-14 w-14 items-center justify-center rounded-t-full rounded-b-2xl bg-oliva text-white shadow-md shadow-oliva/25 transition duration-300 group-hover:-rotate-3 group-hover:scale-105 group-hover:bg-oliva-oscuro" aria-hidden="true">
                             <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15Z"/><path d="M5 19c3-6 7-10 12-12"/></svg>
                         </span>
                         <h3 id="titulo-cosmetica" class="mt-6 font-titulares text-2xl font-semibold">Cosmética natural</h3>
@@ -253,8 +258,8 @@
                             <svg class="h-4 w-4 transition duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                         </a>
                     </article>
-                    <article class="group flex flex-col rounded-3xl border border-arena bg-gradient-to-b from-crema to-white p-6 sm:p-7 transition duration-300 hover:-translate-y-1.5 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)]">
-                        <span class="flex h-14 w-14 items-center justify-center rounded-t-full rounded-b-2xl bg-terracota text-white shadow-sm transition duration-300 group-hover:bg-terracota-oscuro" aria-hidden="true">
+                    <article data-revelar class="group flex flex-col rounded-3xl border border-arena bg-gradient-to-b from-crema to-white p-6 sm:p-7 transition duration-300 hover:-translate-y-1.5 hover:border-terracota/40 hover:shadow-[0_20px_40px_-20px_rgb(140_59_26/0.4)]">
+                        <span class="flex h-14 w-14 items-center justify-center rounded-t-full rounded-b-2xl bg-terracota text-white shadow-md shadow-terracota/25 transition duration-300 group-hover:-rotate-3 group-hover:scale-105 group-hover:bg-terracota-oscuro" aria-hidden="true">
                             <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8M9 3v4l-2 3v11h10V10l-2-3V3"/><path d="M7 14h10"/></svg>
                         </span>
                         <h3 id="titulo-alimentacion" class="mt-6 font-titulares text-2xl font-semibold">Alimentación artesana</h3>
@@ -267,8 +272,8 @@
                             <svg class="h-4 w-4 transition duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                         </a>
                     </article>
-                    <article class="group flex flex-col rounded-3xl border border-arena bg-white p-6 sm:p-7 transition duration-300 hover:-translate-y-1.5 hover:border-oliva/40 hover:shadow-[0_20px_40px_-20px_rgb(91_98_54/0.45)]">
-                        <span class="flex h-14 w-14 items-center justify-center rounded-t-full rounded-b-2xl bg-oliva text-white shadow-sm transition duration-300 group-hover:bg-oliva-oscuro" aria-hidden="true">
+                    <article data-revelar class="group flex flex-col rounded-3xl border border-arena bg-white p-6 sm:p-7 transition duration-300 hover:-translate-y-1.5 hover:border-oliva/40 hover:shadow-[0_20px_40px_-20px_rgb(91_98_54/0.45)]">
+                        <span class="flex h-14 w-14 items-center justify-center rounded-t-full rounded-b-2xl bg-oliva text-white shadow-md shadow-oliva/25 transition duration-300 group-hover:-rotate-3 group-hover:scale-105 group-hover:bg-oliva-oscuro" aria-hidden="true">
                             <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 5 6-5 12L7 9l5-6Z"/><path d="M7 9h10M12 3 9.5 9 12 21l2.5-12L12 3"/></svg>
                         </span>
                         <h3 id="titulo-joyeria" class="mt-6 font-titulares text-2xl font-semibold">Joyería</h3>
@@ -295,23 +300,23 @@
                             <span class="h-px w-10 bg-oliva-suave" aria-hidden="true"></span>
                             Para artesanos
                         </p>
-                        <h2 class="mt-4 font-titulares text-3xl font-bold tracking-tight text-balance sm:text-4xl">Tu taller, tu tienda, tus normas</h2>
+                        <h2 class="mt-4 font-titulares text-4xl font-bold tracking-tight text-balance sm:text-5xl">Tu taller, tu tienda, tus normas</h2>
                     </div>
                     <p class="text-lg leading-relaxed text-white/85">ArteLocal está pensado para que un taller pequeño o una tienda de barrio venda por internet sin programar y sin entregar su margen a un gigante.</p>
                 </div>
                 <ol class="relative mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
-                    <li class="rounded-3xl border border-white/15 bg-white/10 p-6 sm:p-8 backdrop-blur-sm transition duration-300 hover:bg-white/[0.14]">
-                        <span class="flex h-14 w-14 items-center justify-center rounded-full border-2 border-oliva-suave/70 font-titulares text-2xl font-bold text-oliva-suave" aria-hidden="true">1</span>
+                    <li data-revelar class="rounded-3xl border border-white/15 bg-white/10 p-6 sm:p-8 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:bg-white/[0.14] hover:shadow-[0_20px_40px_-20px_rgb(0_0_0/0.45)]">
+                        <span class="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-oliva-suave to-white font-titulares text-2xl font-bold text-oliva-oscuro shadow-md" aria-hidden="true">1</span>
                         <h3 class="mt-6 font-titulares text-2xl font-semibold">Crea tu tienda</h3>
                         <p class="mt-2.5 leading-relaxed text-white/85">Regístrate, ponle nombre a tu espacio y cuenta quién eres y cómo trabajas. Sin tocar una línea de código.</p>
                     </li>
-                    <li class="rounded-3xl border border-white/15 bg-white/10 p-6 sm:p-8 backdrop-blur-sm transition duration-300 hover:bg-white/[0.14]">
-                        <span class="flex h-14 w-14 items-center justify-center rounded-full border-2 border-oliva-suave/70 font-titulares text-2xl font-bold text-oliva-suave" aria-hidden="true">2</span>
+                    <li data-revelar class="rounded-3xl border border-white/15 bg-white/10 p-6 sm:p-8 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:bg-white/[0.14] hover:shadow-[0_20px_40px_-20px_rgb(0_0_0/0.45)]">
+                        <span class="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-oliva-suave to-white font-titulares text-2xl font-bold text-oliva-oscuro shadow-md" aria-hidden="true">2</span>
                         <h3 class="mt-6 font-titulares text-2xl font-semibold">Sube tus productos</h3>
                         <p class="mt-2.5 leading-relaxed text-white/85">Añade fotos, precios y existencias desde un panel sencillo, pensado para el día a día del taller.</p>
                     </li>
-                    <li class="rounded-3xl border border-white/15 bg-white/10 p-6 sm:p-8 backdrop-blur-sm transition duration-300 hover:bg-white/[0.14]">
-                        <span class="flex h-14 w-14 items-center justify-center rounded-full border-2 border-oliva-suave/70 font-titulares text-2xl font-bold text-oliva-suave" aria-hidden="true">3</span>
+                    <li data-revelar class="rounded-3xl border border-white/15 bg-white/10 p-6 sm:p-8 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:bg-white/[0.14] hover:shadow-[0_20px_40px_-20px_rgb(0_0_0/0.45)]">
+                        <span class="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-oliva-suave to-white font-titulares text-2xl font-bold text-oliva-oscuro shadow-md" aria-hidden="true">3</span>
                         <h3 class="mt-6 font-titulares text-2xl font-semibold">Cobra con Stripe</h3>
                         <p class="mt-2.5 leading-relaxed text-white/85">Los pagos se procesan con Stripe, una pasarela externa segura: tu tienda nunca toca los datos de tarjeta.</p>
                     </li>
@@ -327,11 +332,11 @@
                         Planes
                         <span class="h-px w-10 bg-terracota" aria-hidden="true"></span>
                     </p>
-                    <h2 class="mt-4 font-titulares text-3xl font-bold tracking-tight text-balance sm:text-4xl">Precios claros, sin letra pequeña</h2>
+                    <h2 class="mt-4 font-titulares text-4xl font-bold tracking-tight text-balance sm:text-5xl">Precios claros, sin letra pequeña</h2>
                     <p class="mt-4 text-lg leading-relaxed text-tinta/70">Empieza gratis y crece cuando tu tienda lo necesite. La comisión baja a medida que subes de plan, el pago anual sale a dos meses gratis y Taller incluye 14 días de prueba sin tarjeta.</p>
                 </div>
                 <div class="mt-10 grid items-stretch gap-6 md:grid-cols-3 lg:mt-14 lg:gap-5">
-                    <article class="flex h-full flex-col rounded-3xl border border-arena bg-white p-6 sm:p-8 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgb(34_28_21/0.4)]">
+                    <article data-revelar class="tarjeta-moderna flex h-full flex-col rounded-3xl border border-arena bg-white p-6 sm:p-8 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgb(34_28_21/0.4)]">
                         <h3 class="font-titulares text-2xl font-semibold">Semilla</h3>
                         <p class="mt-5"><span class="font-titulares text-5xl font-bold">0 €</span><span class="text-tinta/60"> /mes</span></p>
                         <p class="mt-2 text-sm font-medium text-tinta/60">Sin coste anual</p>
@@ -343,10 +348,10 @@
                             <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>1 GB de almacenamiento</li>
                             <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>Subdominio de ArteLocal</li>
                         </ul>
-                        <a href="{{ route('registro') }}" class="mt-9 rounded-full border-2 border-terracota px-6 py-3 text-center font-semibold text-terracota transition hover:bg-terracota-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Empezar gratis</a>
+                        <a href="{{ route('registro') }}" class="boton-secundario mt-9 rounded-full border-2 border-terracota px-6 py-3 text-center font-semibold text-terracota transition hover:bg-terracota-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Empezar gratis</a>
                     </article>
-                    <article class="relative flex h-full flex-col rounded-3xl border-2 border-terracota bg-white p-6 sm:p-8 shadow-[0_28px_50px_-24px_rgb(140_59_26/0.55)] transition duration-300 hover:-translate-y-1">
-                        <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-terracota px-4 py-1 text-sm font-bold whitespace-nowrap text-white shadow-sm">Recomendado</span>
+                    <article data-revelar class="relative flex h-full flex-col rounded-3xl border-2 border-terracota bg-gradient-to-b from-white via-crema/60 to-terracota-suave/50 p-6 sm:p-8 shadow-[0_32px_56px_-24px_rgb(140_59_26/0.6)] transition duration-300 hover:-translate-y-1 lg:scale-[1.03]">
+                        <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-br from-terracota-claro to-terracota px-4 py-1 text-sm font-bold whitespace-nowrap text-white shadow-md shadow-terracota/30">Recomendado</span>
                         <h3 class="font-titulares text-2xl font-semibold text-terracota-oscuro">Taller</h3>
                         <p class="mt-5"><span class="font-titulares text-5xl font-bold">12 €</span><span class="text-tinta/60"> /mes</span></p>
                         <p class="mt-2 text-sm font-medium text-tinta/60">o 120 €/año · dos meses gratis</p>
@@ -358,9 +363,9 @@
                             <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>Dominio propio</li>
                             <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>Informes básicos</li>
                         </ul>
-                        <a href="{{ route('registro') }}" class="mt-9 rounded-full bg-terracota px-6 py-3 text-center font-semibold text-white shadow-md shadow-terracota/25 transition hover:bg-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Crear mi tienda</a>
+                        <a href="{{ route('registro') }}" class="mt-9 boton-principal rounded-full px-6 py-3 text-center font-semibold text-white shadow-md shadow-terracota/25 transition hover:bg-terracota-oscuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Crear mi tienda</a>
                     </article>
-                    <article class="flex h-full flex-col rounded-3xl border border-arena bg-white p-6 sm:p-8 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgb(34_28_21/0.4)]">
+                    <article data-revelar class="tarjeta-moderna flex h-full flex-col rounded-3xl border border-arena bg-white p-6 sm:p-8 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgb(34_28_21/0.4)]">
                         <h3 class="font-titulares text-2xl font-semibold">Cooperativa</h3>
                         <p class="mt-5"><span class="font-titulares text-5xl font-bold">29 €</span><span class="text-tinta/60"> /mes</span></p>
                         <p class="mt-2 text-sm font-medium text-tinta/60">o 290 €/año · dos meses gratis</p>
@@ -373,18 +378,18 @@
                             <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>Facturas PDF automáticas</li>
                             <li class="flex gap-2.5"><span class="font-bold text-oliva" aria-hidden="true">✓</span>Soporte prioritario</li>
                         </ul>
-                        <a href="{{ route('registro') }}" class="mt-9 rounded-full border-2 border-terracota px-6 py-3 text-center font-semibold text-terracota transition hover:bg-terracota-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Crear mi cooperativa</a>
+                        <a href="{{ route('registro') }}" class="boton-secundario mt-9 rounded-full border-2 border-terracota px-6 py-3 text-center font-semibold text-terracota transition hover:bg-terracota-suave focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Crear mi cooperativa</a>
                     </article>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="bg-tinta text-white">
+    <footer class="bg-gradient-to-b from-tinta to-[#171310] text-white">
         <div class="mx-auto grid max-w-[90rem] gap-10 px-4 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-14 lg:px-10">
             <div>
                 <a href="#inicio" class="inline-flex items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave" aria-label="ArteLocal, ir al inicio">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-t-full rounded-b-xl bg-terracota font-titulares text-xl font-bold text-white" aria-hidden="true">A</span>
+                    <span class="flex h-10 w-10 items-center justify-center rounded-t-full rounded-b-xl bg-gradient-to-b from-terracota-claro to-terracota font-titulares shadow-md shadow-terracota/30 text-xl font-bold text-white" aria-hidden="true">A</span>
                     <span class="font-titulares text-2xl font-bold">Arte<span class="text-terracota-suave">Local</span></span>
                 </a>
                 <p class="mt-4 max-w-xs leading-relaxed text-white/70">Tienda en línea para artesanos y comercio de proximidad, nacida en Andalucía.</p>
@@ -393,33 +398,33 @@
             <nav aria-label="Secciones de ArteLocal">
                 <p class="font-titulares text-lg font-semibold">Explora</p>
                 <ul class="mt-5 space-y-3 text-white/75">
-                    <li><a href="#inicio" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Inicio</a></li>
-                    <li><a href="#categorias" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Categorías</a></li>
-                    <li><a href="{{ route('catalogo.index') }}" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Catálogo</a></li>
-                    <li><a href="#artesanos" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Para artesanos</a></li>
-                    <li><a href="#planes" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Planes</a></li>
+                    <li><a href="#inicio" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Inicio</a></li>
+                    <li><a href="#categorias" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Categorías</a></li>
+                    <li><a href="{{ route('catalogo.index') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Catálogo</a></li>
+                    <li><a href="#artesanos" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Para artesanos</a></li>
+                    <li><a href="#planes" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Planes</a></li>
                 </ul>
             </nav>
             <nav aria-label="Tu cuenta en ArteLocal">
                 <p class="font-titulares text-lg font-semibold">Tu cuenta</p>
                 <ul class="mt-5 space-y-3 text-white/75">
                     @guest
-                        <li><a href="{{ route('acceso') }}" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Acceder</a></li>
-                        <li><a href="{{ route('registro') }}" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Registrarse</a></li>
+                        <li><a href="{{ route('acceso') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Acceder</a></li>
+                        <li><a href="{{ route('registro') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Registrarse</a></li>
                     @endguest
                     @auth
-                        <li><a href="{{ route('cuenta') }}" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Mi cuenta</a></li>
+                        <li><a href="{{ route('cuenta') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Mi cuenta</a></li>
                     @endauth
-                    <li><a href="{{ route('carrito.index') }}" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Carrito</a></li>
+                    <li><a href="{{ route('carrito.index') }}" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Carrito</a></li>
                 </ul>
             </nav>
             <nav aria-label="Información legal">
                 <p class="font-titulares text-lg font-semibold">Legal</p>
                 <ul class="mt-5 space-y-3 text-white/75">
-                    <li><a href="#" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Aviso legal</a></li>
-                    <li><a href="#" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Privacidad</a></li>
-                    <li><a href="#" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Términos</a></li>
-                    <li><a href="#" class="inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Cookies</a></li>
+                    <li><a href="#" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Aviso legal</a></li>
+                    <li><a href="#" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Privacidad</a></li>
+                    <li><a href="#" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Términos</a></li>
+                    <li><a href="#" class="enlace-pie inline-flex min-h-11 items-center rounded-md py-1 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota-suave">Cookies</a></li>
                 </ul>
             </nav>
         </div>

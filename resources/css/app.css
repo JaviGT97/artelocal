@@ -81,3 +81,200 @@ html {
         transparent 14px
     );
 }
+
+.cabecera-principal {
+    transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.cabecera-con-sombra {
+    background-color: rgb(255 255 255 / 0.94);
+    box-shadow: 0 12px 32px -18px rgb(140 59 26 / 0.45);
+}
+
+.boton-principal {
+    background-image: linear-gradient(135deg, #c96a3f, #a84a24 55%, #8c3b1a);
+    box-shadow: 0 10px 22px -12px rgb(140 59 26 / 0.65);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.boton-principal:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow: 0 16px 28px -14px rgb(140 59 26 / 0.7);
+}
+
+.boton-principal:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.boton-secundario {
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.boton-secundario:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -16px rgb(91 98 54 / 0.55);
+}
+
+.boton-secundario:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.tarjeta-moderna {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.tarjeta-moderna:hover {
+    transform: translateY(-4px);
+    border-color: rgb(168 74 36 / 0.35);
+    box-shadow: 0 24px 44px -24px rgb(140 59 26 / 0.45);
+}
+
+.texto-degradado {
+    background-image: linear-gradient(120deg, #c96a3f, #a84a24 55%, #5b6236);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.distintivo-confianza {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(241 228 207);
+    background-color: rgb(255 255 255 / 0.85);
+    padding: 0.5rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgb(34 28 21 / 0.78);
+    box-shadow: 0 8px 20px -14px rgb(140 59 26 / 0.5);
+    backdrop-filter: blur(6px);
+}
+
+.enlace-nav-activo {
+    color: #a84a24;
+}
+
+.enlace-nav-activo::after {
+    transform: scaleX(1);
+}
+
+.enlace-pie {
+    position: relative;
+}
+
+.enlace-pie::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0.35rem;
+    left: 0;
+    height: 2px;
+    border-radius: 9999px;
+    background-color: #c96a3f;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.enlace-pie:hover::after,
+.enlace-pie:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.campo-formulario {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.campo-formulario:hover {
+    border-color: rgb(168 74 36 / 0.45);
+}
+
+.campo-formulario:focus {
+    box-shadow: 0 0 0 4px rgb(168 74 36 / 0.16);
+}
+
+.revelado {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.revelado-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.flotacion-suave {
+    animation: flotacion 7s ease-in-out infinite;
+}
+
+@keyframes flotacion {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+#menu-movil:not(.hidden) {
+    animation: desplegar-menu 0.28s ease both;
+}
+
+@keyframes desplegar-menu {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: #faf3e7;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    border: 2px solid #faf3e7;
+    background-color: #c96a3f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .boton-principal,
+    .boton-secundario,
+    .tarjeta-moderna,
+    .enlace-pie::after,
+    .campo-formulario,
+    .cabecera-principal {
+        transition: none;
+    }
+
+    .boton-principal:hover,
+    .boton-secundario:hover,
+    .tarjeta-moderna:hover {
+        transform: none;
+    }
+
+    .revelado {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .flotacion-suave,
+    #menu-movil:not(.hidden) {
+        animation: none;
+    }
+}

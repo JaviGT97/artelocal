@@ -41,3 +41,37 @@ if (botonMenu && panelMenu) {
         }
     });
 }
+
+const cabecera = document.querySelector('[data-cabecera]');
+
+if (cabecera) {
+    const actualizarCabecera = () => {
+        cabecera.classList.toggle('cabecera-con-sombra', window.scrollY > 8);
+    };
+
+    actualizarCabecera();
+    window.addEventListener('scroll', actualizarCabecera, { passive: true });
+}
+
+const elementosRevelables = document.querySelectorAll('[data-revelar]');
+const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (elementosRevelables.length > 0 && !movimientoReducido && 'IntersectionObserver' in window) {
+    const observador = new IntersectionObserver(
+        (entradas) => {
+            entradas.forEach((entrada) => {
+                if (entrada.isIntersecting) {
+                    entrada.target.classList.add('revelado-visible');
+                    observador.unobserve(entrada.target);
+                }
+            });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+    );
+
+    elementosRevelables.forEach((elemento, indice) => {
+        elemento.classList.add('revelado');
+        elemento.style.transitionDelay = `${(indice % 3) * 80}ms`;
+        observador.observe(elemento);
+    });
+}
